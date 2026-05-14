@@ -7,6 +7,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ActivityLog extends Model
 {
+    public const ACTION_CREATE = 1;
+    public const ACTION_UPDATE = 2;
+    public const ACTION_DELETE = 3;
+
     public $timestamps = false;
 
     protected $fillable = [

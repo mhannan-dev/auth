@@ -106,11 +106,7 @@ export default function ActivityLogsIndex() {
         <>
             <Head title="Activity Logs" />
             <AppLayout title="Activity Logs">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                    <MetricCard label="Log Entries" value={activityLogs.length} icon={History} color="info" />
-                    <MetricCard label="Unique Actors" value={new Set(activityLogs.map((e) => e.user?.username).filter(Boolean)).size} icon={Users} color="primary" />
-                    <MetricCard label="Action Types" value={new Set(activityLogs.map((e) => e.action_flag)).size} icon={Tag} color="warning" />
-                </div>
+               
 
                 <DataTable
                     data={activityLogs}

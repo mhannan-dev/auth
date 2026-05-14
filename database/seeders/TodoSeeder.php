@@ -9,6 +9,6 @@ class TodoSeeder extends Seeder
 {
     public function run(): void
     {
-        Todo::factory()->count(20000)->create();
+        Todo::factory()->count(3000)->create();
     }
 }

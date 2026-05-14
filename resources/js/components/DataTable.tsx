@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Search, ChevronLeft, ChevronRight, ArrowUpDown, ArrowUp, ArrowDown, Database } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -33,6 +33,7 @@ export default function DataTable<T extends Record<string, unknown>>({
   searchable = true,
   searchPlaceholder = 'Search...',
   selectable = true,
+  onSelectionChange,
   className,
 }: DataTableProps<T>) {
   const [search, setSearch] = useState('');
@@ -72,6 +73,22 @@ export default function DataTable<T extends Record<string, unknown>>({
   const safePage = Math.min(currentPage, totalPages);
   const paginated = sorted.slice((safePage - 1) * perPage, safePage * perPage);
   const allSelected = paginated.length > 0 && paginated.every((r) => selectedKeys.has(keyExtractor(r)));
+  const selectedRows = useMemo(
+    () => data.filter((row) => selectedKeys.has(keyExtractor(row))),
+    [data, keyExtractor, selectedKeys],
+  );
+
+  useEffect(() => {
+    setSelectedKeys((prev) => {
+      const validKeys = new Set(data.map(keyExtractor));
+      const next = new Set([...prev].filter((key) => validKeys.has(key)));
+      return next.size === prev.size ? prev : next;
+    });
+  }, [data, keyExtractor]);
+
+  useEffect(() => {
+    onSelectionChange?.(selectedRows);
+  }, [onSelectionChange, selectedRows]);
 
   function toggleSelect(key: string | number) {
     setSelectedKeys((prev) => {
@@ -204,7 +221,7 @@ export default function DataTable<T extends Record<string, unknown>>({
                 <tr>
                   <td colSpan={selectable ? columns.length + 1 : columns.length}
                     className="text-center py-10 px-5"
-                    style={{ color: 'var(--color-muted)', ...cellStyle }}>
+                    style={{ ...cellStyle, color: 'var(--color-muted)' }}>
                     <Database className="inline size-[14px] mr-1" />
                     No data found.
                   </td>

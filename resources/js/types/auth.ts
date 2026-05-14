@@ -5,6 +5,8 @@ export type User = {
     last_name: string;
     name: string;
     email: string;
+    avatar_path?: string | null;
+    avatar_url?: string | null;
     is_active: boolean;
     is_staff: boolean;
     is_superuser: boolean;

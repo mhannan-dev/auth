@@ -117,11 +117,7 @@ export default function GroupsIndex() {
         <>
             <Head title="Groups" />
             <AppLayout title="Groups">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                    <MetricCard label="Groups" value={groups.length} icon={Tag} color="primary" />
-                    <MetricCard label="Assigned Members" value={groups.reduce((sum, group) => sum + group.users_count, 0)} icon={Users} color="success" />
-                    <MetricCard label="Granted Permissions" value={groups.reduce((sum, group) => sum + group.permissions_count, 0)} icon={Shield} color="warning" />
-                </div>
+               
 
                 <DataTable
                     data={groups}
@@ -192,8 +188,6 @@ export default function GroupsIndex() {
                                     </div>
                                 ))}
                             </div>
-
-                            <hr className="my-4" />
 
                             <div className="flex justify-between items-center">
                                 <p className="text-[13px] m-0 flex items-center gap-1" style={{ color: '#6c757d' }}>

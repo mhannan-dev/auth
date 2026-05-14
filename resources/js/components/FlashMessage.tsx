@@ -14,6 +14,20 @@ export default function FlashMessage({ message, className }: FlashMessageProps) 
         setDismissed(false);
     }, [message]);
 
+    useEffect(() => {
+        if (!message) {
+            return;
+        }
+
+        const timeoutId = window.setTimeout(() => {
+            setDismissed(true);
+        }, 3000);
+
+        return () => {
+            window.clearTimeout(timeoutId);
+        };
+    }, [message]);
+
     if (!message || dismissed) {
         return null;
     }

@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -20,6 +19,7 @@ class User extends Authenticatable
         'first_name',
         'last_name',
         'email',
+        'avatar_path',
         'password',
         'is_active',
         'is_staff',
@@ -35,6 +35,7 @@ class User extends Authenticatable
 
     protected $appends = [
         'name',
+        'avatar_url',
     ];
 
     /**
@@ -58,6 +59,13 @@ class User extends Authenticatable
     {
         return Attribute::make(
             get: fn () => trim("{$this->first_name} {$this->last_name}") ?: $this->username,
+        );
+    }
+
+    protected function avatarUrl(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->avatar_path,
         );
     }
 

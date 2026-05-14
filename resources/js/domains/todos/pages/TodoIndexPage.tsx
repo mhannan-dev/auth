@@ -1,22 +1,28 @@
 import { Head, Link, usePage, useForm } from '@inertiajs/react';
 import { useState } from 'react';
-import { CheckSquare, CalendarCheck, Link2, Edit3, Plus, Trash2, Eye } from 'lucide-react';
+import { Edit3, Plus, Trash2, Eye } from 'lucide-react';
 import AppLayout from '@/layouts/AppLayout';
 import ConfirmDeleteModal from '@/components/ConfirmDeleteModal';
 import DataTable from '@/components/DataTable';
-import MetricCard from '@/components/MetricCard';
 import type { Column } from '@/components/DataTable';
 import type { TodoRecord } from '@domains/todos/types';
 import { formatDate } from '@/lib/format';
 
 type TodoPageProps = {
     todos: TodoRecord[];
+    totalRecords: number;
+    scheduledRecords: number;
 };
+
+const getTodoKey = (row: TodoRecord) => row.id ?? 0;
 
 export default function TodoIndexPage() {
     const { todos } = usePage<TodoPageProps>().props;
     const destroyForm = useForm({});
+    const bulkDeleteForm = useForm({ ids: [] as number[], _method: 'delete' });
     const [todoPendingDelete, setTodoPendingDelete] = useState<TodoRecord | null>(null);
+    const [selectedTodos, setSelectedTodos] = useState<TodoRecord[]>([]);
+    const [showBulkDeleteModal, setShowBulkDeleteModal] = useState(false);
 
     const columns: Column<TodoRecord>[] = [
         {
@@ -77,27 +83,33 @@ export default function TodoIndexPage() {
         <>
             <Head title="Todos" />
             <AppLayout title="Todos">
-                <div className="flex justify-end mb-4">
+                <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex items-center gap-3">
+                        {selectedTodos.length > 0 && (
+                            <button
+                                type="button"
+                                className="inline-flex items-center gap-1.5 rounded border border-[var(--color-danger)] px-4 py-2 text-sm font-semibold text-[var(--color-danger)] hover:bg-red-50"
+                                onClick={() => setShowBulkDeleteModal(true)}
+                            >
+                                <Trash2 className="size-4" /> Delete Selected ({selectedTodos.length})
+                            </button>
+                        )}
+                    </div>
                     <Link href="/todos/create"
                         className="inline-flex items-center gap-1.5 rounded bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 no-underline">
                         <Plus className="size-4" /> Create Todo
                     </Link>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                    <MetricCard label="Total Records" value={todos.length} icon={CheckSquare} color="info" />
-                    <MetricCard label="Scheduled Items" value={todos.filter((todo) => Boolean(todo.date)).length} icon={CalendarCheck} color="success" />
-                    <MetricCard label="Unique Slugs" value={new Set(todos.map((todo) => todo.slug).filter(Boolean)).size} icon={Link2} color="primary" />
-                </div>
-
                 <DataTable
                     data={todos}
                     columns={columns}
-                    keyExtractor={(row) => row.id ?? 0}
+                    keyExtractor={getTodoKey}
                     searchPlaceholder="Search todos..."
                     pageSize={10}
                     pageSizeOptions={[5, 10, 20, 50, 100]}
-                    selectable={false}
+                    selectable
+                    onSelectionChange={setSelectedTodos}
                 />
 
                 <ConfirmDeleteModal
@@ -114,10 +126,32 @@ export default function TodoIndexPage() {
                         if (!todoPendingDelete) {
                             return;
                         }
-
                         destroyForm.delete(`/todos/${todoPendingDelete.id}`, {
                             onSuccess: () => setTodoPendingDelete(null),
                             onError: () => setTodoPendingDelete(null),
+                        });
+                    }}
+                />
+
+                <ConfirmDeleteModal
+                    open={showBulkDeleteModal}
+                    title="Delete selected todos?"
+                    message={`This will permanently delete ${selectedTodos.length} selected ${selectedTodos.length === 1 ? 'todo' : 'todos'}. This action cannot be undone.`}
+                    confirmLabel={`Delete ${selectedTodos.length} ${selectedTodos.length === 1 ? 'todo' : 'todos'}`}
+                    processing={bulkDeleteForm.processing}
+                    onClose={() => setShowBulkDeleteModal(false)}
+                    onConfirm={() => {
+                        bulkDeleteForm.setData({
+                            ids: selectedTodos.map((todo) => todo.id).filter((id): id is number => id !== null),
+                            _method: 'delete',
+                        });
+
+                        bulkDeleteForm.post('/todos/destroy-many', {
+                            onSuccess: () => {
+                                setShowBulkDeleteModal(false);
+                                setSelectedTodos([]);
+                            },
+                            onError: () => setShowBulkDeleteModal(false),
                         });
                     }}
                 />

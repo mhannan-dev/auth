@@ -9,7 +9,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->unique('email', 'users_email_unique');
             $table->index(['is_active', 'is_staff', 'is_superuser'], 'users_acl_flags_index');
         });
 
@@ -47,7 +46,6 @@ return new class extends Migration
         });
 
         Schema::table('users', function (Blueprint $table) {
-            $table->dropUnique('users_email_unique');
             $table->dropIndex('users_acl_flags_index');
         });
     }

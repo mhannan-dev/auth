@@ -66,12 +66,11 @@ export default function ConfirmDeleteModal({
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="confirm-delete-modal-title"
-                className="relative w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl"
-                style={{ border: '1px solid rgba(15, 23, 42, 0.08)' }}
+                className="relative w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl border-1 border-slate-300"
             >
-                <div className="border-b px-6 py-5" style={{ borderColor: 'var(--color-border-soft)' }}>
-                    <div className="flex items-start gap-4">
-                        <div className="flex size-12 items-center justify-center rounded-full bg-red-100 text-[var(--color-danger)]">
+                <div className="border-b px-6 py-6" style={{ borderColor: 'var(--color-border-soft)' }}>
+                    <div className="flex flex-col items-center text-center">
+                        <div className="mb-4 flex size-12 items-center justify-center rounded-full bg-red-100 text-[var(--color-danger)]">
                             <AlertTriangle className="size-6" />
                         </div>
                         <div className="space-y-1">
@@ -85,10 +84,10 @@ export default function ConfirmDeleteModal({
                     </div>
                 </div>
 
-                <div className="flex justify-end gap-3 bg-slate-50 px-6 py-4">
+                <div className="flex justify-between gap-3 px-6 py-4">
                     <button
                         type="button"
-                        className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-white"
+                        className="rounded-lg border border-1 border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-white"
                         onClick={onClose}
                         disabled={processing}
                     >

@@ -172,17 +172,19 @@ export default function Login() {
                                     <span>Remember me</span>
                                 </label>
 
-                                <button
-                                    type="submit"
-                                    disabled={form.processing}
-                                    className="flex w-full items-center justify-center gap-2 rounded bg-[var(--color-primary)] px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-70"
-                                >
-                                    {form.processing ? (
-                                        <><Loader2 className="size-4 animate-spin" /> Signing in...</>
-                                    ) : (
-                                        <><LogIn className="size-4" /> Sign in</>
-                                    )}
-                                </button>
+                                <div className="flex justify-end">
+                                    <button
+                                        type="submit"
+                                        disabled={form.processing}
+                                        className="inline-flex items-center justify-center gap-2 rounded bg-[var(--color-primary)] px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-70"
+                                    >
+                                        {form.processing ? (
+                                            <><Loader2 className="size-4 animate-spin" /> Signing in...</>
+                                        ) : (
+                                            <><LogIn className="size-4" /> Sign in</>
+                                        )}
+                                    </button>
+                                </div>
                             </form>
 
                             <div className="mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-5">

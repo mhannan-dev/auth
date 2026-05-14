@@ -5,7 +5,9 @@ namespace App\Domain\Todos\Services;
 use App\Domain\Todos\DTO\TodoData;
 use App\Domain\Todos\Repositories\TodoRepositoryInterface;
 use App\Domain\Todos\Support\TodoSlugGenerator;
+use App\Models\ActivityLog;
 use App\Models\Todo;
+use App\Services\ActivityLogService;
 use App\Support\Cache\TableCache;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -15,6 +17,7 @@ class TodoService
     public function __construct(
         private readonly TodoRepositoryInterface $repository,
         private readonly TodoSlugGenerator $slugGenerator,
+        private readonly ActivityLogService $activityLogService,
     ) {
     }
 
@@ -70,6 +73,11 @@ class TodoService
         TableCache::flush(['todos']);
 
         Log::channel('structured')->info('todo.created', $todo->toArray());
+        $persistedTodo = Todo::query()->find($todo->id);
+
+        if ($persistedTodo) {
+            $this->activityLogService->logCreated($persistedTodo, "Created todo {$todo->name}.");
+        }
 
         return $todo;
     }
@@ -93,6 +101,7 @@ class TodoService
         TableCache::flush(['todos']);
 
         Log::channel('structured')->info('todo.updated', $todo->toArray());
+        $this->activityLogService->logUpdated($model->refresh(), "Updated todo {$todo->name}.");
 
         return $todo;
     }
@@ -106,6 +115,36 @@ class TodoService
         TableCache::flush(['todos']);
 
         Log::channel('structured')->info('todo.deleted', $snapshot);
+        $this->activityLogService->logDeleted(
+            Todo::class,
+            $snapshot['id'] ?? null,
+            (string) ($snapshot['name'] ?? 'Todo'),
+            'Deleted todo '.($snapshot['name'] ?? 'record').'.',
+        );
+    }
+
+    /**
+     * @param  Collection<int, Todo>  $todos
+     */
+    public function deleteMany(Collection $todos): void
+    {
+        $snapshots = $todos
+            ->map(fn (Todo $todo) => TodoData::fromModel($todo)->toArray())
+            ->values();
+
+        $todos->each(fn (Todo $todo) => $this->repository->delete($todo));
+
+        TableCache::flush(['todos']);
+
+        $snapshots->each(fn (array $snapshot) => Log::channel('structured')->info('todo.deleted', $snapshot));
+        $snapshots->each(function (array $snapshot): void {
+            $this->activityLogService->logDeleted(
+                Todo::class,
+                $snapshot['id'] ?? null,
+                (string) ($snapshot['name'] ?? 'Todo'),
+                'Deleted todo '.($snapshot['name'] ?? 'record').'.',
+            );
+        });
     }
 
     /**

@@ -16,7 +16,6 @@ export const navigationSections: NavigationSection[] = [
             {
                 label: 'Dashboard',
                 href: '/dashboard',
-                requiredPermissions: ['view_dashboard'],
             },
         ],
     },

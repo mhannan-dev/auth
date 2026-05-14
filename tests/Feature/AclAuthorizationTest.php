@@ -34,6 +34,17 @@ class AclAuthorizationTest extends TestCase
             ->assertOk();
     }
 
+    public function test_member_can_access_dashboard_with_restricted_data(): void
+    {
+        $this->seed();
+
+        $member = User::query()->where('username', 'member')->firstOrFail();
+
+        $this->actingAs($member)
+            ->get(route('dashboard'))
+            ->assertOk();
+    }
+
     public function test_member_cannot_access_todos_without_permission(): void
     {
         $this->seed();
@@ -68,6 +79,18 @@ class AclAuthorizationTest extends TestCase
             [$manageUsers->id],
             $member->permissions()->pluck('permissions.id')->all(),
         );
+    }
+
+    public function test_admin_can_open_user_access_assignment_page(): void
+    {
+        $this->seed();
+
+        $admin = User::query()->where('username', 'admin')->firstOrFail();
+        $member = User::query()->where('username', 'member')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->get(route('users.access.edit', $member))
+            ->assertOk();
     }
 
     public function test_admin_can_sync_group_permission_assignments(): void

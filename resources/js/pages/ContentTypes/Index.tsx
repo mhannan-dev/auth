@@ -88,11 +88,7 @@ export default function ContentTypesIndex() {
         <>
             <Head title="Content Types" />
             <AppLayout title="Content Types">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                    <MetricCard label="Content Types" value={contentTypes.length} icon={List} color="info" />
-                    <MetricCard label="Mapped Permissions" value={contentTypes.reduce((sum, ct) => sum + ct.permissions_count, 0)} icon={Shield} color="primary" />
-                    <MetricCard label="Modules" value={new Set(contentTypes.map((ct) => ct.app_label)).size} icon={Boxes} color="success" />
-                </div>
+               
 
                 <DataTable
                     data={contentTypes}

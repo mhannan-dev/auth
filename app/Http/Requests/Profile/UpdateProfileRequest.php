@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Profile;
 
 use Illuminate\Foundation\Http\FormRequest;
+
 class UpdateProfileRequest extends FormRequest
 {
     public function authorize(): bool
@@ -19,6 +20,7 @@ class UpdateProfileRequest extends FormRequest
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
+            'avatar' => ['nullable', 'image', 'max:2048'],
         ];
     }
 
@@ -30,6 +32,10 @@ class UpdateProfileRequest extends FormRequest
         /** @var array{first_name: string, last_name: string, email: string} $validated */
         $validated = $this->validated();
 
-        return $validated;
+        return [
+            'first_name' => $validated['first_name'],
+            'last_name' => $validated['last_name'],
+            'email' => $validated['email'],
+        ];
     }
 }

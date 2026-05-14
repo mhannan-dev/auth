@@ -1,5 +1,5 @@
 import { Link, useForm, usePage } from '@inertiajs/react';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
     LayoutDashboard,
     Users,
@@ -54,7 +54,14 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
     const page = usePage<SharedProps>();
     const { auth, flash } = page.props;
     const logout = useForm({});
-    const currentPath = page.url;
+    const currentPath = useMemo(() => {
+        const [path] = page.url.split('?');
+        if (!path) {
+            return '/';
+        }
+
+        return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+    }, [page.url]);
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
     const [profileMenuOpen, setProfileMenuOpen] = useState(false);
@@ -75,18 +82,40 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
         [auth.permissions],
     );
 
+    const activeItemHrefs = useMemo(() => {
+        const matchesPath = (href: string) =>
+            currentPath === href || currentPath.startsWith(`${href}/`);
+
+        const matchingHrefs = visibleSections
+            .flatMap((section) => section.items)
+            .map((item) => item.href)
+            .filter(matchesPath)
+            .sort((left, right) => right.length - left.length);
+
+        return new Set(matchingHrefs.length > 0 ? [matchingHrefs[0]] : []);
+    }, [currentPath, visibleSections]);
+
     const [openSections, setOpenSections] = useState<Record<string, boolean>>(() =>
         Object.fromEntries(
             visibleSections.map((section) => [
                 section.title,
-                section.items.some(
-                    (item) =>
-                        currentPath === item.href ||
-                        currentPath.startsWith(`${item.href}/`),
-                ),
+                section.items.some((item) => activeItemHrefs.has(item.href)),
             ]),
         ),
     );
+
+    useEffect(() => {
+        setOpenSections((previous) =>
+            Object.fromEntries(
+                visibleSections.map((section) => [
+                    section.title,
+                    section.items.some((item) => activeItemHrefs.has(item.href)) ||
+                        previous[section.title] ||
+                        false,
+                ]),
+            ),
+        );
+    }, [activeItemHrefs, visibleSections]);
 
     function toggleSection(sectionTitle: string) {
         setOpenSections((previous) => ({
@@ -96,7 +125,7 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
     }
 
     function isActive(href: string) {
-        return currentPath === href || currentPath.startsWith(`${href}/`);
+        return activeItemHrefs.has(href);
     }
 
     const roleLabel = auth.user.is_superuser
@@ -143,9 +172,17 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
 
                 <div className="border-b border-white/10 px-4 py-4">
                     <div className="flex items-center gap-3 rounded-2xl bg-white/[0.06] px-3 py-3 ring-1 ring-white/10">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-sm font-bold uppercase text-white">
-                            {auth.user.name.charAt(0)}
-                        </div>
+                        {auth.user.avatar_url ? (
+                            <img
+                                src={auth.user.avatar_url}
+                                alt={auth.user.name}
+                                className="h-10 w-10 rounded-full object-cover ring-1 ring-white/10"
+                            />
+                        ) : (
+                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-sm font-bold uppercase text-white">
+                                {auth.user.name.charAt(0)}
+                            </div>
+                        )}
                         {!sidebarCollapsed && (
                             <div className="min-w-0">
                                 <p className="truncate text-sm font-semibold text-white">{auth.user.name}</p>
@@ -254,9 +291,17 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                                     onClick={() => setProfileMenuOpen((value) => !value)}
                                     className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-2 shadow-sm transition hover:border-slate-300"
                                 >
-                                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-sm font-bold uppercase text-white">
-                                        {auth.user.name.charAt(0)}
-                                    </span>
+                                    {auth.user.avatar_url ? (
+                                        <img
+                                            src={auth.user.avatar_url}
+                                            alt={auth.user.name}
+                                            className="h-10 w-10 rounded-full object-cover"
+                                        />
+                                    ) : (
+                                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-sm font-bold uppercase text-white">
+                                            {auth.user.name.charAt(0)}
+                                        </span>
+                                    )}
                                     <span className="hidden text-left sm:block">
                                         <span className="block text-sm font-semibold text-slate-800">{auth.user.name}</span>
                                         <span className="block text-xs text-slate-500">{roleLabel}</span>

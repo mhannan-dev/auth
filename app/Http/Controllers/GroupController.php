@@ -7,6 +7,7 @@ use App\Http\Requests\Acl\SyncGroupPermissionsRequest;
 use App\Models\Group;
 use App\Models\Permission;
 use App\Services\AclAssignmentService;
+use App\Services\ActivityLogService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -73,6 +74,11 @@ class GroupController extends Controller
         ]);
 
         $aclAssignmentService->syncGroupPermissions($group, $request->permissionIds());
+
+        app(ActivityLogService::class)->logUpdated(
+            $group->refresh(),
+            "Updated permissions for group {$group->name}.",
+        );
 
         return back()->with('status', "Permissions updated for group {$group->name}.");
     }

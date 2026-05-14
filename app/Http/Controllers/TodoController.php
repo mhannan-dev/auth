@@ -9,6 +9,7 @@ use App\Http\Requests\Todos\UpdateTodoRequest;
 use App\Http\Resources\Inertia\Todos\TodoResource;
 use App\Models\Todo;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 
 class TodoController extends Controller
@@ -113,5 +114,24 @@ class TodoController extends Controller
 
         return to_route('todos.index')
             ->with('status', 'Todo deleted.');
+    }
+
+    public function destroyMany(Request $request, TodoService $todoService)
+    {
+        $this->ensurePermission($request, 'delete_todo');
+
+        $validated = $request->validate([
+            'ids' => ['required', 'array', 'min:1'],
+            'ids.*' => ['integer', Rule::exists('todos', 'id')],
+        ]);
+
+        $todos = Todo::query()
+            ->whereKey($validated['ids'])
+            ->get();
+
+        $todoService->deleteMany($todos);
+
+        return to_route('todos.index')
+            ->with('status', $todos->count().' todos deleted.');
     }
 }

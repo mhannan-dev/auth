@@ -75,4 +75,28 @@ class TodoManagementTest extends TestCase
             'id' => $todo->id,
         ]);
     }
+
+    public function test_superuser_can_bulk_delete_todos(): void
+    {
+        $user = User::factory()->create(['is_superuser' => true]);
+        $todos = Todo::factory()->count(3)->create();
+
+        $this->actingAs($user)
+            ->delete(route('todos.destroy.many'), [
+                'ids' => $todos->pluck('id')->take(2)->all(),
+            ])
+            ->assertRedirect(route('todos.index'));
+
+        $this->assertDatabaseMissing('todos', [
+            'id' => $todos[0]->id,
+        ]);
+
+        $this->assertDatabaseMissing('todos', [
+            'id' => $todos[1]->id,
+        ]);
+
+        $this->assertDatabaseHas('todos', [
+            'id' => $todos[2]->id,
+        ]);
+    }
 }

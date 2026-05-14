@@ -18,10 +18,14 @@ Route::middleware('guest')->group(function () {
     Route::post('login', [AuthenticatedSessionController::class, 'store']);
 });
 
-Route::middleware('auth')->group(function () {
-    Route::get('dashboard', DashboardController::class)->name('dashboard');
-    Route::get('users', [UserController::class, 'index'])->name('users.index');
-    Route::put('users/{user}/access', [UserController::class, 'syncAccess'])->name('users.access.sync');
+    Route::middleware('auth')->group(function () {
+        Route::get('dashboard', DashboardController::class)->name('dashboard');
+        Route::get('users', [UserController::class, 'index'])->name('users.index');
+        Route::get('users/create', [UserController::class, 'create'])->name('users.create');
+        Route::post('users', [UserController::class, 'store'])->name('users.store');
+        Route::delete('users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+        Route::get('users/{user}/access', [UserController::class, 'editAccess'])->name('users.access.edit');
+        Route::put('users/{user}/access', [UserController::class, 'syncAccess'])->name('users.access.sync');
     Route::get('groups', [GroupController::class, 'index'])->name('groups.index');
     Route::put('groups/{group}/permissions', [GroupController::class, 'syncPermissions'])->name('groups.permissions.sync');
     Route::get('permissions', [PermissionController::class, 'index'])->name('permissions.index');
@@ -32,5 +36,6 @@ Route::middleware('auth')->group(function () {
     Route::get('profile/password', [ProfileController::class, 'editPassword'])->name('profile.password.edit');
     Route::put('profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-    Route::resource('todos', TodoController::class);
+    Route::delete('todos/destroy-many', [TodoController::class, 'destroyMany'])->name('todos.destroy.many');
+    Route::resource('todos', TodoController::class)->names('todos');
 });

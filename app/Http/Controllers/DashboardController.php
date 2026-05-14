@@ -10,25 +10,34 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
-use App\Http\Controllers\Concerns\AuthorizesAclAccess;
-
 class DashboardController extends Controller
 {
-    use AuthorizesAclAccess;
-
     public function __invoke(Request $request): Response
     {
-        $this->ensurePermission($request, 'view_dashboard');
+        $user = $request->user();
+
+        $canViewUsers = $user?->hasPermission('manage_users') ?? false;
+        $canViewGroups = $user?->hasPermission('manage_groups') ?? false;
+        $canViewPermissions = $user?->hasPermission('manage_permissions') ?? false;
+        $canViewContentTypes = $canViewPermissions;
+        $canViewActivityLogs = $user?->hasPermission('view_activity_logs') ?? false;
 
         return Inertia::render('Dashboard', [
             'stats' => [
-                'total_users' => User::query()->count(),
-                'active_users' => User::query()->where('is_active', true)->count(),
-                'staff_users' => User::query()->where('is_staff', true)->count(),
-                'groups' => Group::query()->count(),
-                'permissions' => Permission::query()->count(),
-                'content_types' => ContentType::query()->count(),
-                'activity_logs' => ActivityLog::query()->count(),
+                'total_users' => $canViewUsers ? User::query()->count() : null,
+                'active_users' => $canViewUsers ? User::query()->where('is_active', true)->count() : null,
+                'staff_users' => $canViewUsers ? User::query()->where('is_staff', true)->count() : null,
+                'groups' => $canViewGroups ? Group::query()->count() : null,
+                'permissions' => $canViewPermissions ? Permission::query()->count() : null,
+                'content_types' => $canViewContentTypes ? ContentType::query()->count() : null,
+                'activity_logs' => $canViewActivityLogs ? ActivityLog::query()->count() : null,
+            ],
+            'visibility' => [
+                'users' => $canViewUsers,
+                'groups' => $canViewGroups,
+                'permissions' => $canViewPermissions,
+                'contentTypes' => $canViewContentTypes,
+                'activityLogs' => $canViewActivityLogs,
             ],
         ]);
     }

@@ -52,20 +52,21 @@ export default function EditPassword() {
                             }
                         />
 
-                        <hr />
 
-                        <button
-                            type="submit"
-                            disabled={form.processing}
-                            className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white border-none rounded cursor-pointer disabled:opacity-70"
-                            style={{ background: 'var(--color-primary)' }}
-                        >
-                            {form.processing ? (
-                                <><Loader2 className="size-4 animate-spin" /> Updating...</>
-                            ) : (
-                                <><Key className="size-4" /> Update Password</>
-                            )}
-                        </button>
+                        <div className="flex justify-end">
+                            <button
+                                type="submit"
+                                disabled={form.processing}
+                                className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white border-none rounded cursor-pointer disabled:opacity-70"
+                                style={{ background: 'var(--color-primary)' }}
+                            >
+                                {form.processing ? (
+                                    <><Loader2 className="size-4 animate-spin" /> Updating...</>
+                                ) : (
+                                    <><Key className="size-4" /> Update Password</>
+                                )}
+                            </button>
+                        </div>
                     </form>
                 </SectionPanel>
             </AppLayout>

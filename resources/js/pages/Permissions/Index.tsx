@@ -1,8 +1,6 @@
 import { Head, usePage } from '@inertiajs/react';
-import { Shield, Link2, User } from 'lucide-react';
 import AppLayout from '@/layouts/AppLayout';
 import DataTable from '@/components/DataTable';
-import MetricCard from '@/components/MetricCard';
 import type { Column } from '@/components/DataTable';
 
 type PermissionRow = {
@@ -27,6 +25,59 @@ type PermissionsPageProps = {
 export default function PermissionsIndex() {
     const { permissions } = usePage<PermissionsPageProps>().props;
 
+    function renderBadges(
+        values: string[],
+        emptyLabel: string,
+        tone: 'sky' | 'emerald' | 'slate',
+    ) {
+        if (values.length === 0) {
+            return (
+                <span
+                    className="inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-medium"
+                    style={{
+                        borderColor: '#cbd5e1',
+                        background: '#f8fafc',
+                        color: '#64748b',
+                    }}
+                >
+                    {emptyLabel}
+                </span>
+            );
+        }
+
+        const styles = {
+            sky: {
+                borderColor: '#bae6fd',
+                background: '#f0f9ff',
+                color: '#0369a1',
+            },
+            emerald: {
+                borderColor: '#a7f3d0',
+                background: '#ecfdf5',
+                color: '#047857',
+            },
+            slate: {
+                borderColor: '#cbd5e1',
+                background: '#f8fafc',
+                color: '#475569',
+            },
+        }[tone];
+
+        return (
+            <div className="flex flex-wrap gap-1.5">
+                {values.map((value) => (
+                    <span
+                        key={value}
+                        className="inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-medium"
+                        style={styles}
+                    >
+                        {value}
+                    </span>
+                ))}
+            </div>
+        );
+    }
+
     const columns: Column<PermissionRow>[] = [
         {
             header: 'Permission',
@@ -46,11 +97,13 @@ export default function PermissionsIndex() {
                     ? `${row.content_type.app_label}.${row.content_type.model}`
                     : '',
             cell: (row) => (
-                <span style={{ color: '#495057' }}>
-                    {row.content_type
-                        ? `${row.content_type.app_label}.${row.content_type.model}`
-                        : 'Unmapped'}
-                </span>
+                renderBadges(
+                    row.content_type
+                        ? [`${row.content_type.app_label}.${row.content_type.model}`]
+                        : [],
+                    'Unmapped',
+                    'slate',
+                )
             ),
         },
         {
@@ -58,11 +111,9 @@ export default function PermissionsIndex() {
             accessor: 'groups_count',
             sortable: true,
             cell: (row) => (
-                <div>
+                <div className="space-y-2">
                     <p className="font-medium m-0 text-sm">{row.groups_count}</p>
-                    <p className="text-xs m-0 mt-0.5" style={{ color: '#6c757d' }}>
-                        {row.groups.length > 0 ? row.groups.join(', ') : 'No group inheritance'}
-                    </p>
+                    {renderBadges(row.groups, 'No group inheritance', 'sky')}
                 </div>
             ),
         },
@@ -71,11 +122,9 @@ export default function PermissionsIndex() {
             accessor: 'users_count',
             sortable: true,
             cell: (row) => (
-                <div>
+                <div className="space-y-2">
                     <p className="font-medium m-0 text-sm">{row.users_count}</p>
-                    <p className="text-xs m-0 mt-0.5" style={{ color: '#6c757d' }}>
-                        {row.users.length > 0 ? row.users.join(', ') : 'No direct assignments'}
-                    </p>
+                    {renderBadges(row.users, 'No direct assignments', 'emerald')}
                 </div>
             ),
         },
@@ -85,12 +134,6 @@ export default function PermissionsIndex() {
         <>
             <Head title="Permissions" />
             <AppLayout title="Permissions">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                    <MetricCard label="Permissions" value={permissions.length} icon={Shield} color="primary" />
-                    <MetricCard label="Group Links" value={permissions.reduce((sum, p) => sum + p.groups_count, 0)} icon={Link2} color="success" />
-                    <MetricCard label="Direct User Links" value={permissions.reduce((sum, p) => sum + p.users_count, 0)} icon={User} color="warning" />
-                </div>
-
                 <DataTable
                     data={permissions}
                     columns={columns}
