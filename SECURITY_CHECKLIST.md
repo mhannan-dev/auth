@@ -1,4 +1,5 @@
 # Security Checklist
+
 - Keep validation in FormRequests for all writes.
 - Keep permission checks at controller boundaries.
 - Use structured logging for domain mutations.

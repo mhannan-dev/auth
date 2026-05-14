@@ -1,31 +1,64 @@
 # Data Flow Per Table
 
-## users
-- Controller: `UserController`
-- Table: `users`
-- DTO target: `app/Domain/Users/DTO/UserData.php`
+## Users (`users`)
+- Model: `App\\Models\\User`
+- Route surface: `/users`
+- Columns: `id`, `username`, `first_name`, `last_name`, `email`, `is_staff`, `is_superuser`, `is_active`, `last_login`, `date_joined`, `created_at`, `updated_at`
+- DTO mapping lives under `app/Domain/.../DTO`
+- Frontend domain entry lives under `resources/js/domains/...`
 
-## groups
-- Controller: `GroupController`
-- Table: `groups`
-- DTO target: `app/Domain/Groups/DTO/GroupData.php`
+## Groups (`groups`)
+- Model: `App\\Models\\Group`
+- Route surface: `/groups`
+- Columns: `id`, `name`
+- DTO mapping lives under `app/Domain/.../DTO`
+- Frontend domain entry lives under `resources/js/domains/...`
 
-## permissions
-- Controller: `PermissionController`
-- Table: `permissions`
-- DTO target: `app/Domain/Permissions/DTO/PermissionData.php`
+## Permissions (`permissions`)
+- Model: `App\\Models\\Permission`
+- Route surface: `/permissions`
+- Columns: `id`, `name`, `content_type_id`, `codename`
+- DTO mapping lives under `app/Domain/.../DTO`
+- Frontend domain entry lives under `resources/js/domains/...`
 
-## content_types
-- Controller: `ContentTypeController`
-- Table: `content_types`
-- DTO target: `app/Domain/ContentTypes/DTO/ContentTypeData.php`
+## Group Permissions (`group_permissions`)
+- Model: `App\\Models\\GroupPermission`
+- Route surface: `/group-permissions`
+- Columns: `id`, `group_id`, `permission_id`
+- DTO mapping lives under `app/Domain/.../DTO`
+- Frontend domain entry lives under `resources/js/domains/...`
 
-## activity_logs
-- Controller: `ActivityLogController`
-- Table: `activity_logs`
-- DTO target: `app/Domain/ActivityLogs/DTO/ActivityLogData.php`
+## User Groups (`user_groups`)
+- Model: `App\\Models\\UserGroup`
+- Route surface: `/user-groups`
+- Columns: `id`, `user_id`, `group_id`
+- DTO mapping lives under `app/Domain/.../DTO`
+- Frontend domain entry lives under `resources/js/domains/...`
 
-## todos
-- Controller: `TodoController`
-- Table: `todos`
-- DTO target: `app/Domain/Todos/DTO/TodoData.php`
+## User Permissions (`user_permissions`)
+- Model: `App\\Models\\UserPermission`
+- Route surface: `/user-permissions`
+- Columns: `id`, `user_id`, `permission_id`
+- DTO mapping lives under `app/Domain/.../DTO`
+- Frontend domain entry lives under `resources/js/domains/...`
+
+## Activity Logs (`activity_logs`)
+- Model: `App\\Models\\ActivityLog`
+- Route surface: `/activity-logs`
+- Columns: `id`, `action_time`, `object_id`, `object_repr`, `action_flag`, `change_message`, `user_id`, `content_type_id`
+- DTO mapping lives under `app/Domain/.../DTO`
+- Frontend domain entry lives under `resources/js/domains/...`
+
+## Content Types (`content_types`)
+- Model: `App\\Models\\ContentType`
+- Route surface: `/content-types`
+- Columns: `id`, `app_label`, `model`
+- DTO mapping lives under `app/Domain/.../DTO`
+- Frontend domain entry lives under `resources/js/domains/...`
+
+## Todos (`todos`)
+- Model: `App\\Models\\Todo`
+- Route surface: `/todos`
+- Columns: `id`, `name`, `slug`, `date`, `created_at`, `updated_at`
+- DTO mapping lives under `app/Domain/.../DTO`
+- Frontend domain entry lives under `resources/js/domains/...`
