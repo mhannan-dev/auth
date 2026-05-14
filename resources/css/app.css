@@ -2,7 +2,6 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
-@source '../../node_modules/flowbite/**/*.js';
 
 @theme inline {
     --font-sans: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
@@ -11,7 +10,7 @@
     --radius-sm: 3px;
     --radius: 4px;
     --radius-md: 5px;
-    --radius-lg: 6px;
+    --radius-lg: 6px;   
     --radius-xl: 8px;
     --radius-2xl: 10px;
     --radius-3xl: 12px;
@@ -19,7 +18,7 @@
 
 :root {
     --color-body-bg: #f4f6f9;
-    --color-sidebar-bg: #111827;
+    --color-sidebar-bg: #1e293b;
     --color-sidebar-active: #3b82f6;
     --color-primary: #3b82f6;
     --color-primary-dark: #1d4ed8;

@@ -38,4 +38,7 @@ Route::middleware('guest')->group(function () {
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     Route::delete('todos/destroy-many', [TodoController::class, 'destroyMany'])->name('todos.destroy.many');
     Route::resource('todos', TodoController::class)->names('todos');
+    Route::resource('account-types', \App\Http\Controllers\Accounting\AccountTypeController::class);
+    Route::resource('accounts', \App\Http\Controllers\Accounting\AccountController::class);
+    Route::resource('journals', \App\Http\Controllers\Accounting\JournalController::class);
 });

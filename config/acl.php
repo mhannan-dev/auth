@@ -1,11 +1,15 @@
 <?php
 
+use App\Models\Account;
+use App\Models\AccountType;
 use App\Models\ActivityLog;
 use App\Models\ContentType;
 use App\Models\Group;
+use App\Models\Journal;
 use App\Models\Permission;
 use App\Models\Todo;
 use App\Models\User;
+
 
 return [
     'discovery' => [
@@ -15,6 +19,10 @@ return [
             ContentType::class,
             Group::class,
             Permission::class,
+            Todo::class,
+            AccountType::class,
+            Account::class,
+            Journal::class,
         ],
         'default_module' => 'app',
         'default_permissions' => ['view', 'create', 'update', 'delete'],
@@ -45,6 +53,18 @@ return [
         Todo::class => [
             'module' => 'productivity',
             'model' => 'todo',
+        ],
+        AccountType::class => [
+            'module' => 'accounting',
+            'model' => 'account_type',
+        ],
+        Account::class => [
+            'module' => 'accounting',
+            'model' => 'account',
+        ],
+        Journal::class => [
+            'module' => 'accounting',
+            'model' => 'journal',
         ],
         ActivityLog::class => [
             'module' => 'audit',

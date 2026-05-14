@@ -46,6 +46,14 @@ export const navigationSections: NavigationSection[] = [
         items: [{ label: 'Todos', href: '/todos', requiredPermissions: ['view_todo'] }],
     },
     {
+        title: 'Accounting',
+        items: [
+            { label: 'Account Types', href: '/account-types', requiredPermissions: ['view_account_type'] },
+            { label: 'Accounts', href: '/accounts', requiredPermissions: ['view_account'] },
+            { label: 'Journals', href: '/journals', requiredPermissions: ['view_journal'] },
+        ],
+    },
+    {
         title: 'Account',
         items: [
             { label: 'Profile', href: '/profile' },

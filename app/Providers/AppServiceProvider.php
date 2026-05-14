@@ -40,6 +40,18 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(ProfileRepositoryInterface::class, EloquentProfileRepository::class);
         $this->app->bind(TodoRepositoryInterface::class, EloquentTodoRepository::class);
         $this->app->bind(UserRepositoryInterface::class, EloquentUserRepository::class);
+        $this->app->bind(
+            \App\Domain\Accounting\AccountTypes\Repositories\AccountTypeRepositoryInterface::class,
+            \App\Domain\Accounting\AccountTypes\Repositories\EloquentAccountTypeRepository::class
+        );
+        $this->app->bind(
+            \App\Domain\Accounting\Accounts\Repositories\AccountRepositoryInterface::class,
+            \App\Domain\Accounting\Accounts\Repositories\EloquentAccountRepository::class
+        );
+        $this->app->bind(
+            \App\Domain\Accounting\Journals\Repositories\JournalRepositoryInterface::class,
+            \App\Domain\Accounting\Journals\Repositories\EloquentJournalRepository::class
+        );
     }
 
     /**
