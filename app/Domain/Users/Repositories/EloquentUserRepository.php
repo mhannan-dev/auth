@@ -43,7 +43,7 @@ class EloquentUserRepository implements UserRepositoryInterface
         return Group::query()
             ->orderBy('name')
             ->get(['id', 'name'])
-            ->map(fn (Group $group) => [
+            ->map(fn (Group $group, int $_key) => [
                 'id' => $group->id,
                 'name' => $group->name,
             ]);

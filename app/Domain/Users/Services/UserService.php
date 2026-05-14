@@ -43,7 +43,7 @@ class UserService
     {
         return $this->repository
             ->paginateForIndex()
-            ->map(fn (User $user) => $this->transformUser($user));
+            ->map(fn (User $user, int $_key) => $this->transformUser($user));
     }
 
     /**
@@ -84,7 +84,7 @@ class UserService
             'availableGroups' => $this->repository->availableGroups(),
             'availablePermissions' => $this->repository
                 ->availablePermissions()
-                ->map(fn (Permission $permission) => [
+                ->map(fn (Permission $permission, int $_key) => [
                     'id' => $permission->id,
                     'name' => $permission->name,
                     'codename' => $permission->codename,
@@ -164,7 +164,7 @@ class UserService
             'date_joined' => optional($user->date_joined)?->toDateTimeString(),
             'groups' => $user->groups->pluck('name')->values(),
             'group_ids' => $user->groups->pluck('id')->values(),
-            'permissions' => $user->permissions->map(fn (Permission $permission) => [
+            'permissions' => $user->permissions->map(fn (Permission $permission, int $_key) => [
                 'id' => $permission->id,
                 'name' => $permission->name,
                 'codename' => $permission->codename,
@@ -179,9 +179,7 @@ class UserService
         if ($avatarPath === '') {
             return;
         }
-
         $path = parse_url($avatarPath, PHP_URL_PATH);
-
         if (is_string($path) && str_contains($path, '/storage/')) {
             Storage::disk('public')->delete(ltrim(str_replace('/storage/', '', $path), '/'));
         }
