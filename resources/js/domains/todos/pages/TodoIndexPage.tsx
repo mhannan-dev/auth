@@ -1,6 +1,8 @@
 import { Head, Link, usePage, useForm } from '@inertiajs/react';
+import { useState } from 'react';
 import { CheckSquare, CalendarCheck, Link2, Edit3, Plus, Trash2, Eye } from 'lucide-react';
 import AppLayout from '@/layouts/AppLayout';
+import ConfirmDeleteModal from '@/components/ConfirmDeleteModal';
 import DataTable from '@/components/DataTable';
 import MetricCard from '@/components/MetricCard';
 import type { Column } from '@/components/DataTable';
@@ -14,6 +16,7 @@ type TodoPageProps = {
 export default function TodoIndexPage() {
     const { todos } = usePage<TodoPageProps>().props;
     const destroyForm = useForm({});
+    const [todoPendingDelete, setTodoPendingDelete] = useState<TodoRecord | null>(null);
 
     const columns: Column<TodoRecord>[] = [
         {
@@ -61,11 +64,7 @@ export default function TodoIndexPage() {
                     <button
                         type="button"
                         className="inline-flex items-center gap-1 rounded border border-[var(--color-danger)] px-3 py-1.5 text-xs font-medium text-[var(--color-danger)] hover:bg-red-50"
-                        onClick={() => {
-                            if (confirm('Are you sure you want to delete this todo?')) {
-                                destroyForm.delete(`/todos/${row.id}`);
-                            }
-                        }}
+                        onClick={() => setTodoPendingDelete(row)}
                     >
                         <Trash2 className="size-3" /> Delete
                     </button>
@@ -99,6 +98,28 @@ export default function TodoIndexPage() {
                     pageSize={10}
                     pageSizeOptions={[5, 10, 20, 50, 100]}
                     selectable={false}
+                />
+
+                <ConfirmDeleteModal
+                    open={todoPendingDelete !== null}
+                    title="Delete todo?"
+                    message={
+                        todoPendingDelete
+                            ? `This will permanently delete "${todoPendingDelete.name}". This action cannot be undone.`
+                            : ''
+                    }
+                    processing={destroyForm.processing}
+                    onClose={() => setTodoPendingDelete(null)}
+                    onConfirm={() => {
+                        if (!todoPendingDelete) {
+                            return;
+                        }
+
+                        destroyForm.delete(`/todos/${todoPendingDelete.id}`, {
+                            onSuccess: () => setTodoPendingDelete(null),
+                            onError: () => setTodoPendingDelete(null),
+                        });
+                    }}
                 />
             </AppLayout>
         </>

@@ -98,7 +98,7 @@ class TodoController extends Controller
             'date' => $request->input('date'),
         ]);
 
-        return to_route('todos.edit', $todo)
+        return to_route('todos.index')
             ->with('status', "Todo {$updated->name} updated.");
     }
 

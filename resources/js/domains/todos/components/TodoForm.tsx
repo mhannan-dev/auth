@@ -66,7 +66,7 @@ export default function TodoForm({ mode, todo }: TodoFormProps) {
                 }}
                 className="space-y-5"
             >
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className={`grid grid-cols-1 gap-4 ${mode === 'create' ? 'md:grid-cols-2' : ''}`}>
                     <FormField
                         label="Name"
                         value={form.data.name}
@@ -76,14 +76,16 @@ export default function TodoForm({ mode, todo }: TodoFormProps) {
                         required
                     />
 
-                    <FormField
-                        label="Slug"
-                        value={form.data.slug}
-                        onChange={(event) => form.setData('slug', event.target.value)}
-                        error={clientErrors.slug || form.errors.slug}
-                        placeholder="auto-generated-if-blank"
-                        hint="Unique identifier used in URLs."
-                    />
+                    {mode === 'create' ? (
+                        <FormField
+                            label="Slug"
+                            value={form.data.slug}
+                            onChange={(event) => form.setData('slug', event.target.value)}
+                            error={clientErrors.slug || form.errors.slug}
+                            placeholder="auto-generated-if-blank"
+                            hint="Unique identifier used in URLs."
+                        />
+                    ) : null}
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

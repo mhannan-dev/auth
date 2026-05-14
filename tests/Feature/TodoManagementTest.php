@@ -53,7 +53,7 @@ class TodoManagementTest extends TestCase
                 'slug' => '',
                 'date' => null,
             ])
-            ->assertRedirect();
+            ->assertRedirect(route('todos.index'));
 
         $this->assertDatabaseHas('todos', [
             'id' => $todo->id,
