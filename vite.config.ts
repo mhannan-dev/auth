@@ -49,10 +49,24 @@ export default defineConfig({
         sourcemap: false,
         rollupOptions: {
             output: {
-                manualChunks: {
-                    inertia: ['@inertiajs/react'],
-                    ui: ['flowbite', 'flowbite-react', 'lucide-react'],
-                    validation: ['zod'],
+                manualChunks(id) {
+                    if (id.includes('@inertiajs/react')) {
+                        return 'inertia';
+                    }
+
+                    if (
+                        id.includes('flowbite') ||
+                        id.includes('flowbite-react') ||
+                        id.includes('lucide-react')
+                    ) {
+                        return 'ui';
+                    }
+
+                    if (id.includes('/zod/')) {
+                        return 'validation';
+                    }
+
+                    return undefined;
                 },
             },
         },

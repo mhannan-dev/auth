@@ -87,28 +87,6 @@ export default function TodoForm({ mode, todo }: TodoFormProps) {
                             )}
                         </div>
                     </div>
-
-                    <div className="col-md-6">
-                        <div className="form-group">
-                            <label className="text-sm font-semibold text-slate-700">
-                                Slug
-                            </label>
-                            <input
-                                type="text"
-                                value={form.data.slug}
-                                onChange={(event) =>
-                                    form.setData('slug', event.target.value)
-                                }
-                                className="form-control mt-2"
-                                placeholder="Auto-generated if left blank"
-                            />
-                            {(clientErrors.slug || form.errors.slug) && (
-                                <p className="text-sm text-rose-600">
-                                    {clientErrors.slug || form.errors.slug}
-                                </p>
-                            )}
-                        </div>
-                    </div>
                 </div>
 
                 <div className="form-group">

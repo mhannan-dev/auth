@@ -23,12 +23,27 @@ class TodoService
      */
     public function index(): Collection
     {
-        return TableCache::remember(
+        $todos = TableCache::remember(
             tags: ['todos'],
             key: 'todos:index',
             seconds: 300,
-            callback: fn () => $this->repository->paginateForIndex(),
+            callback: fn () => $this->repository->paginateForIndex()->all(),
         );
+
+        return collect($todos)->map(function (mixed $todo): TodoData {
+            if ($todo instanceof TodoData) {
+                return $todo;
+            }
+            /** @var array{id: int|null, name: string, slug: string|null, date: string|null, created_at: string|null, updated_at: string|null} $todo */
+            return new TodoData(
+                id: $todo['id'],
+                name: $todo['name'],
+                slug: $todo['slug'],
+                date: $todo['date'],
+                createdAt: $todo['created_at'],
+                updatedAt: $todo['updated_at'],
+            );
+        });
     }
 
     /**

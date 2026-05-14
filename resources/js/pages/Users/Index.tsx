@@ -2,7 +2,6 @@ import { Head, useForm, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import { Users, UserCog, Crown, Shield, Save, Loader2, Info } from 'lucide-react';
 import MetricCard from '@/components/MetricCard';
-import PageIntro from '@/components/PageIntro';
 import SectionPanel from '@/components/SectionPanel';
 import AppLayout from '@/layouts/AppLayout';
 import { formatDateTime } from '@/lib/format';
@@ -89,12 +88,6 @@ export default function UsersIndex() {
         <>
             <Head title="Users" />
             <AppLayout title="Users">
-                <PageIntro
-                    eyebrow="Access Control"
-                    title="User Directory"
-                    description="Review account status, role posture, and relationship context from one place. Group membership and direct permissions are displayed side by side for faster access reviews, with direct assignment tools available for administrators."
-                />
-
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                     <MetricCard label="Total Users" value={users.length} icon={Users} color="info" />
                     <MetricCard label="Staff Accounts" value={users.filter((user) => user.is_staff).length} icon={UserCog} color="warning" />

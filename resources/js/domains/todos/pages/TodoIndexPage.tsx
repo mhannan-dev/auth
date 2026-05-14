@@ -1,9 +1,8 @@
-import { Head } from '@inertiajs/react';
-import { Link, usePage } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
+import { CheckSquare, CalendarCheck, Link2, Edit3, Plus } from 'lucide-react';
 import AppLayout from '@/layouts/AppLayout';
 import DataTable from '@/components/DataTable';
 import MetricCard from '@/components/MetricCard';
-import PageIntro from '@/components/PageIntro';
 import type { Column } from '@/components/DataTable';
 import type { TodoRecord } from '@domains/todos/types';
 import { formatDate } from '@/lib/format';
@@ -28,24 +27,13 @@ export default function TodoIndexPage() {
             sortable: true,
             cell: (row) => <span className="font-semibold">{row.name}</span>,
         },
-        {
-            header: 'Slug',
-            accessor: 'slug',
-            sortable: true,
-            cell: (row) => (
-                <span className="font-mono text-xs text-slate-600">
-                    {row.slug || '-'}
-                </span>
-            ),
-        },
+        
         {
             header: 'Scheduled',
             accessor: 'date',
             sortable: true,
             cell: (row) => (
-                <span className="text-slate-600">
-                    {row.date ? formatDate(row.date) : '-'}
-                </span>
+                <span className="text-slate-600">{row.date ? formatDate(row.date) : '-'}</span>
             ),
         },
         {
@@ -53,18 +41,17 @@ export default function TodoIndexPage() {
             accessor: 'updated_at',
             sortable: true,
             cell: (row) => (
-                <span className="text-slate-500">
-                    {row.updated_at ? formatDate(row.updated_at) : '-'}
-                </span>
+                <span className="text-slate-500">{row.updated_at ? formatDate(row.updated_at) : '-'}</span>
             ),
         },
         {
             header: 'Actions',
             accessor: 'id',
             cell: (row) => (
-                <div className="d-flex gap-2">
-                    <Link href={`/todos/${row.id}/edit`} className="btn btn-sm btn-outline-primary">
-                        Edit
+                <div className="flex gap-2">
+                    <Link href={`/todos/${row.id}/edit`}
+                        className="inline-flex items-center gap-1 rounded border border-[var(--color-primary)] px-3 py-1.5 text-xs font-medium text-[var(--color-primary)] hover:bg-blue-50 no-underline">
+                        <Edit3 className="size-3" /> Edit
                     </Link>
                 </div>
             ),
@@ -75,27 +62,17 @@ export default function TodoIndexPage() {
         <>
             <Head title="Todos" />
             <AppLayout title="Todos">
-                <PageIntro
-                    eyebrow="Productivity"
-                    title="Task Records"
-                    description="The todo slice is the reference implementation for the service-repository refactor. It now uses strict validation, DTO mapping, and a reusable Inertia form pattern."
-                    actions={
-                        <Link href="/todos/create" className="btn btn-primary">
-                            Create Todo
-                        </Link>
-                    }
-                />
+                <div className="flex justify-end mb-4">
+                    <Link href="/todos/create"
+                        className="inline-flex items-center gap-1.5 rounded bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 no-underline">
+                        <Plus className="size-4" /> Create Todo
+                    </Link>
+                </div>
 
-                <div className="row" style={{ marginBottom: '24px' }}>
-                    <div className="col-lg-4 col-12" style={{ marginBottom: '16px' }}>
-                        <MetricCard label="Total Records" value={todos.length} icon="fas fa-list-check" color="info" />
-                    </div>
-                    <div className="col-lg-4 col-12" style={{ marginBottom: '16px' }}>
-                        <MetricCard label="Scheduled Items" value={todos.filter((todo) => Boolean(todo.date)).length} icon="fas fa-calendar-check" color="success" />
-                    </div>
-                    <div className="col-lg-4 col-12" style={{ marginBottom: '16px' }}>
-                        <MetricCard label="Unique Slugs" value={new Set(todos.map((todo) => todo.slug).filter(Boolean)).size} icon="fas fa-link" color="primary" />
-                    </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <MetricCard label="Total Records" value={todos.length} icon={CheckSquare} color="info" />
+                    <MetricCard label="Scheduled Items" value={todos.filter((todo) => Boolean(todo.date)).length} icon={CalendarCheck} color="success" />
+                    <MetricCard label="Unique Slugs" value={new Set(todos.map((todo) => todo.slug).filter(Boolean)).size} icon={Link2} color="primary" />
                 </div>
 
                 <DataTable

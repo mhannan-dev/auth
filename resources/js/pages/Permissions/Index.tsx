@@ -3,7 +3,6 @@ import { Shield, Link2, User } from 'lucide-react';
 import AppLayout from '@/layouts/AppLayout';
 import DataTable from '@/components/DataTable';
 import MetricCard from '@/components/MetricCard';
-import PageIntro from '@/components/PageIntro';
 import type { Column } from '@/components/DataTable';
 
 type PermissionRow = {
@@ -86,12 +85,6 @@ export default function PermissionsIndex() {
         <>
             <Head title="Permissions" />
             <AppLayout title="Permissions">
-                <PageIntro
-                    eyebrow="Access Control"
-                    title="Permission Catalog"
-                    description="Browse the full permission matrix with its linked content type, group inheritance, and direct user assignments. This layout is meant for quick auditing and cleaner reasoning."
-                />
-
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                     <MetricCard label="Permissions" value={permissions.length} icon={Shield} color="primary" />
                     <MetricCard label="Group Links" value={permissions.reduce((sum, p) => sum + p.groups_count, 0)} icon={Link2} color="success" />

@@ -3,7 +3,6 @@ import { List, Shield, Boxes } from 'lucide-react';
 import AppLayout from '@/layouts/AppLayout';
 import DataTable from '@/components/DataTable';
 import MetricCard from '@/components/MetricCard';
-import PageIntro from '@/components/PageIntro';
 import type { Column } from '@/components/DataTable';
 
 type ContentTypeRow = {
@@ -64,12 +63,6 @@ export default function ContentTypesIndex() {
         <>
             <Head title="Content Types" />
             <AppLayout title="Content Types">
-                <PageIntro
-                    eyebrow="System Model"
-                    title="Entity Registry"
-                    description="Content types map modules to entities and provide the structural base for permission generation. This registry helps explain why permissions exist and where they belong."
-                />
-
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                     <MetricCard label="Content Types" value={contentTypes.length} icon={List} color="info" />
                     <MetricCard label="Mapped Permissions" value={contentTypes.reduce((sum, ct) => sum + ct.permissions_count, 0)} icon={Shield} color="primary" />

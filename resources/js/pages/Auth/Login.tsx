@@ -1,5 +1,6 @@
 import { Head, useForm, usePage } from '@inertiajs/react';
 import { useState, type FormEvent } from 'react';
+import { Check, CheckCircle, Eye, EyeOff, Loader2, LogIn } from 'lucide-react';
 
 type PageProps = {
     flash?: {
@@ -7,7 +8,7 @@ type PageProps = {
     };
     errors?: Record<string, string>;
 };
-// Login component 
+
 export default function Login() {
     const { flash } = usePage<PageProps>().props;
     const [showPassword, setShowPassword] = useState(false);
@@ -36,12 +37,12 @@ export default function Login() {
             password: 'password',
         },
     ];
-    // Event handler
+
     function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         form.post('/login');
     }
-    // Helper / Utility
+
     function useDemoCredential(credential: string, password: string) {
         form.setData({
             username: credential,
@@ -59,50 +60,33 @@ export default function Login() {
                         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(96,165,250,0.24),transparent_30%),radial-gradient(circle_at_bottom_left,rgba(15,23,42,0.7),transparent_40%)]" />
                         <div className="relative z-10 flex h-full flex-col">
                             <div className="flex items-center gap-4">
-                                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-xl font-black ring-1 ring-white/20">
-                                    A
-                                </div>
+                                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-xl font-black ring-1 ring-white/20">A</div>
                                 <div>
-                                    <p className="text-lg font-semibold tracking-wide">
-                                        AdminPanel
-                                    </p>
-                                    <p className="text-xs uppercase tracking-[0.32em] text-blue-200">
-                                        Secure Workspace
-                                    </p>
+                                    <p className="text-lg font-semibold tracking-wide">ACL Admin</p>
+                                    <p className="text-xs uppercase tracking-[0.32em] text-blue-200">Secure Workspace</p>
                                 </div>
                             </div>
 
                             <div className="mt-12 max-w-xl">
-                                <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-200">
-                                    Tailwind + Flowbite
-                                </p>
-                                <h1 className="mt-4 text-4xl font-semibold tracking-tight">
-                                    Simple admin dashboard access, without the clutter.
-                                </h1>
+                                <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-200">Tailwind + Flowbite</p>
+                                <h1 className="mt-4 text-4xl font-semibold tracking-tight">Simple admin dashboard access, without the clutter.</h1>
                                 <p className="mt-5 text-sm leading-7 text-slate-200">
-                                    Sign in to manage users, groups, permissions, and activity
-                                    records from a cleaner AdminLTE-inspired interface.
+                                    Sign in to manage users, groups, permissions, and activity records from a cleaner AdminLTE-inspired interface.
                                 </p>
                             </div>
 
                             <div className="mt-10 grid gap-4 sm:grid-cols-3">
                                 <div className="rounded-2xl border border-white/10 bg-white/[0.08] px-4 py-4">
                                     <p className="text-2xl font-bold">ACL</p>
-                                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-slate-300">
-                                        Access control
-                                    </p>
+                                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-slate-300">Access control</p>
                                 </div>
                                 <div className="rounded-2xl border border-white/10 bg-white/[0.08] px-4 py-4">
                                     <p className="text-2xl font-bold">Audit</p>
-                                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-slate-300">
-                                        Activity history
-                                    </p>
+                                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-slate-300">Activity history</p>
                                 </div>
                                 <div className="rounded-2xl border border-white/10 bg-white/[0.08] px-4 py-4">
                                     <p className="text-2xl font-bold">Teams</p>
-                                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-slate-300">
-                                        Group workflows
-                                    </p>
+                                    <p className="mt-1 text-xs uppercase tracking-[0.2em] text-slate-300">Group workflows</p>
                                 </div>
                             </div>
 
@@ -112,12 +96,9 @@ export default function Login() {
                                     'Role-based assignment management',
                                     'Consistent dashboard navigation',
                                 ].map((item) => (
-                                    <div
-                                        key={item}
-                                        className="flex items-center gap-3 text-sm text-slate-200"
-                                    >
+                                    <div key={item} className="flex items-center gap-3 text-sm text-slate-200">
                                         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/10">
-                                            <i className="fas fa-check text-xs" />
+                                            <Check className="size-3" />
                                         </span>
                                         <span>{item}</span>
                                     </div>
@@ -129,92 +110,59 @@ export default function Login() {
                     <div className="flex items-center px-6 py-10 sm:px-10">
                         <div className="mx-auto w-full max-w-md">
                             <div>
-                                <p className="text-xs font-bold uppercase tracking-[0.28em] text-blue-600">
-                                    Sign In
-                                </p>
-                                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
-                                    Welcome back
-                                </h2>
-                                <p className="mt-2 text-sm text-slate-500">
-                                    Use your account to enter the admin workspace.
-                                </p>
+                                <p className="text-xs font-bold uppercase tracking-[0.28em] text-blue-600">Sign In</p>
+                                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900">Welcome back</h2>
+                                <p className="mt-2 text-sm text-slate-500">Use your account to enter the admin workspace.</p>
                             </div>
 
                             {flash?.status ? (
-                                <div className="alert alert-success mt-6 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-                                    <i className="fas fa-circle-check" />
+                                <div className="mt-6 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+                                    <CheckCircle className="size-[18px]" />
                                     {flash.status}
                                 </div>
                             ) : null}
 
                             <form onSubmit={submit} className="mt-8 space-y-5">
-                                <div className="form-group">
-                                    <label
-                                        htmlFor="username"
-                                        className="text-sm font-semibold text-slate-700"
-                                    >
-                                        Username or email
-                                    </label>
+                                <div>
+                                    <label htmlFor="username" className="text-sm font-semibold text-slate-700">Username or email</label>
                                     <input
                                         id="username"
                                         type="text"
                                         value={form.data.username}
-                                        onChange={(event) =>
-                                            form.setData('username', event.target.value)
-                                        }
-                                        className="form-control mt-2"
+                                        onChange={(event) => form.setData('username', event.target.value)}
+                                        className="mt-2 block w-full rounded border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
                                         placeholder="admin@example.com"
                                     />
                                     {form.errors.username ? (
-                                        <p className="text-sm text-rose-600">
-                                            {form.errors.username}
-                                        </p>
+                                        <p className="mt-1 text-sm text-rose-600">{form.errors.username}</p>
                                     ) : null}
                                 </div>
 
-                                <div className="form-group">
+                                <div>
                                     <div className="flex items-center justify-between">
-                                        <label
-                                            htmlFor="password"
-                                            className="text-sm font-semibold text-slate-700"
-                                        >
-                                            Password
-                                        </label>
-                                        <button
-                                            type="button"
-                                            className="text-sm font-medium text-blue-600 transition hover:text-blue-700"
-                                        >
-                                            Forgot password?
-                                        </button>
+                                        <label htmlFor="password" className="text-sm font-semibold text-slate-700">Password</label>
+                                        <button type="button" className="text-sm font-medium text-blue-600 transition hover:text-blue-700">Forgot password?</button>
                                     </div>
-                                    <div className="input-group mt-2">
+                                    <div className="mt-2 flex">
                                         <input
                                             id="password"
                                             type={showPassword ? 'text' : 'password'}
                                             value={form.data.password}
-                                            onChange={(event) =>
-                                                form.setData('password', event.target.value)
-                                            }
-                                            className="form-control"
+                                            onChange={(event) => form.setData('password', event.target.value)}
+                                            className="block w-full rounded-l border border-r-0 border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
                                             placeholder="Enter your password"
                                         />
-                                        <div className="input-group-append">
-                                            <button
-                                                type="button"
-                                                onClick={() => setShowPassword((value) => !value)}
-                                                className="btn rounded-l-none border border-l-0 border-slate-300 bg-white px-4 text-slate-500 shadow-none hover:bg-slate-50"
-                                                tabIndex={-1}
-                                            >
-                                                <i
-                                                    className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`}
-                                                />
-                                            </button>
-                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowPassword((value) => !value)}
+                                            className="flex items-center justify-center rounded-r border border-slate-300 bg-white px-4 text-slate-500 hover:bg-slate-50"
+                                            tabIndex={-1}
+                                        >
+                                            {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                                        </button>
                                     </div>
                                     {form.errors.password ? (
-                                        <p className="text-sm text-rose-600">
-                                            {form.errors.password}
-                                        </p>
+                                        <p className="mt-1 text-sm text-rose-600">{form.errors.password}</p>
                                     ) : null}
                                 </div>
 
@@ -222,9 +170,7 @@ export default function Login() {
                                     <input
                                         type="checkbox"
                                         checked={form.data.remember}
-                                        onChange={(event) =>
-                                            form.setData('remember', event.target.checked)
-                                        }
+                                        onChange={(event) => form.setData('remember', event.target.checked)}
                                         className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                                     />
                                     <span>Remember me</span>
@@ -233,18 +179,12 @@ export default function Login() {
                                 <button
                                     type="submit"
                                     disabled={form.processing}
-                                    className="btn btn-primary w-full justify-center py-3 text-sm"
+                                    className="flex w-full items-center justify-center gap-2 rounded bg-[var(--color-primary)] px-4 py-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-70"
                                 >
                                     {form.processing ? (
-                                        <>
-                                            <i className="fas fa-spinner mr-2 animate-spin" />
-                                            Signing in...
-                                        </>
+                                        <><Loader2 className="size-4 animate-spin" /> Signing in...</>
                                     ) : (
-                                        <>
-                                            <i className="fas fa-right-to-bracket mr-2" />
-                                            Sign in
-                                        </>
+                                        <><LogIn className="size-4" /> Sign in</>
                                     )}
                                 </button>
                             </form>
@@ -252,56 +192,27 @@ export default function Login() {
                             <div className="mt-8 rounded-3xl border border-slate-200 bg-slate-50 p-5">
                                 <div className="flex items-center justify-between gap-3">
                                     <div>
-                                        <p className="text-sm font-semibold text-slate-800">
-                                            Demo Accounts
-                                        </p>
-                                        <p className="mt-1 text-xs text-slate-500">
-                                            Click a shortcut to autofill credentials.
-                                        </p>
+                                        <p className="text-sm font-semibold text-slate-800">Demo Accounts</p>
+                                        <p className="mt-1 text-xs text-slate-500">Click a shortcut to autofill credentials.</p>
                                     </div>
-                                    <span className="rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-blue-700">
-                                        Quick Fill
-                                    </span>
+                                    <span className="rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-blue-700">Quick Fill</span>
                                 </div>
 
                                 <div className="mt-4 space-y-3">
                                     {demoUsers.map((demoUser) => (
-                                        <div
-                                            key={demoUser.username}
-                                            className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
-                                        >
+                                        <div key={demoUser.username} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                                             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                                                 <div>
-                                                    <p className="text-sm font-semibold text-slate-800">
-                                                        {demoUser.label}
-                                                    </p>
-                                                    <p className="text-xs text-slate-500">
-                                                        @{demoUser.username}
-                                                    </p>
+                                                    <p className="text-sm font-semibold text-slate-800">{demoUser.label}</p>
+                                                    <p className="text-xs text-slate-500">@{demoUser.username}</p>
                                                 </div>
                                                 <div className="flex gap-2">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            useDemoCredential(
-                                                                demoUser.username,
-                                                                demoUser.password,
-                                                            )
-                                                        }
-                                                        className="btn btn-sm btn-outline-primary"
-                                                    >
+                                                    <button type="button" onClick={() => useDemoCredential(demoUser.username, demoUser.password)}
+                                                        className="rounded border border-[var(--color-primary)] px-3 py-1.5 text-xs font-medium text-[var(--color-primary)] hover:bg-blue-50">
                                                         Username
                                                     </button>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() =>
-                                                            useDemoCredential(
-                                                                demoUser.email,
-                                                                demoUser.password,
-                                                            )
-                                                        }
-                                                        className="btn btn-sm btn-outline-primary"
-                                                    >
+                                                    <button type="button" onClick={() => useDemoCredential(demoUser.email, demoUser.password)}
+                                                        className="rounded border border-[var(--color-primary)] px-3 py-1.5 text-xs font-medium text-[var(--color-primary)] hover:bg-blue-50">
                                                         Email
                                                     </button>
                                                 </div>

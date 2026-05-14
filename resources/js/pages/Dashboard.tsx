@@ -1,7 +1,6 @@
 import { Head, usePage } from '@inertiajs/react';
 import { Users, UserCheck, UserCog, Tag, Shield, List, History } from 'lucide-react';
 import MetricCard from '@/components/MetricCard';
-import PageIntro from '@/components/PageIntro';
 import SectionPanel from '@/components/SectionPanel';
 import AppLayout from '@/layouts/AppLayout';
 
@@ -24,12 +23,7 @@ export default function Dashboard() {
         <>
             <Head title="Dashboard" />
             <AppLayout title="Dashboard">
-                <PageIntro
-                    eyebrow="Overview"
-                    title="Dashboard"
-                    description="Review the health of your access-control workspace from one clear summary. The counts below reflect users, ACL entities, and audit coverage in the current system."
-                />
-
+            
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                     <MetricCard label="Total Users" value={stats.total_users} icon={Users} color="info" />
                     <MetricCard label="Active Users" value={stats.active_users} icon={UserCheck} color="success" />

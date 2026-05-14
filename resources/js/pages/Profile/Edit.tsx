@@ -2,7 +2,6 @@ import { Head, useForm, usePage } from '@inertiajs/react';
 import { Save, Loader2 } from 'lucide-react';
 import AppLayout from '@/layouts/AppLayout';
 import FormField from '@/components/FormField';
-import PageIntro from '@/components/PageIntro';
 import SectionPanel from '@/components/SectionPanel';
 import type { User } from '@/types';
 
@@ -24,12 +23,6 @@ export default function EditProfile() {
         <>
             <Head title="Profile" />
             <AppLayout title="Profile">
-                <PageIntro
-                    eyebrow="Account"
-                    title="Personal Information"
-                    description="Keep profile details current with a cleaner form layout."
-                />
-
                 <SectionPanel title="Edit Profile">
                     <form
                         onSubmit={(event) => {

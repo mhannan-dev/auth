@@ -3,7 +3,6 @@ import { History, Users, Tag } from 'lucide-react';
 import AppLayout from '@/layouts/AppLayout';
 import DataTable from '@/components/DataTable';
 import MetricCard from '@/components/MetricCard';
-import PageIntro from '@/components/PageIntro';
 import type { Column } from '@/components/DataTable';
 import { formatDateTime } from '@/lib/format';
 
@@ -107,12 +106,6 @@ export default function ActivityLogsIndex() {
         <>
             <Head title="Activity Logs" />
             <AppLayout title="Activity Logs">
-                <PageIntro
-                    eyebrow="Audit"
-                    title="Operational History"
-                    description="Follow changes through a more readable audit stream. Actors, targets, content types, and change details are arranged for easier review during investigations and handoffs."
-                />
-
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                     <MetricCard label="Log Entries" value={activityLogs.length} icon={History} color="info" />
                     <MetricCard label="Unique Actors" value={new Set(activityLogs.map((e) => e.user?.username).filter(Boolean)).size} icon={Users} color="primary" />

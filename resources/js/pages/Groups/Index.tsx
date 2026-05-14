@@ -4,7 +4,6 @@ import { Tag, Users, Shield, Info, Save, Loader2 } from 'lucide-react';
 import AppLayout from '@/layouts/AppLayout';
 import DataTable from '@/components/DataTable';
 import MetricCard from '@/components/MetricCard';
-import PageIntro from '@/components/PageIntro';
 import SectionPanel from '@/components/SectionPanel';
 import type { Column } from '@/components/DataTable';
 
@@ -93,11 +92,22 @@ export default function GroupsIndex() {
             cell: (row) => (
                 <div>
                     <p className="font-medium m-0 text-sm">{row.permissions_count}</p>
-                    <p className="text-xs m-0 mt-0.5" style={{ color: '#6c757d' }}>
-                        {row.permissions.length > 0
-                            ? row.permissions.map((p) => p.codename).join(', ')
-                            : 'No granted permissions'}
-                    </p>
+                    {row.permissions.length > 0 ? (
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                            {row.permissions.map((permission) => (
+                                <span
+                                    key={permission.id}
+                                    className="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-[11px] font-medium text-sky-700"
+                                >
+                                    {permission.codename}
+                                </span>
+                            ))}
+                        </div>
+                    ) : (
+                        <p className="text-xs m-0 mt-0.5" style={{ color: '#6c757d' }}>
+                            No granted permissions
+                        </p>
+                    )}
                 </div>
             ),
         },
@@ -107,12 +117,6 @@ export default function GroupsIndex() {
         <>
             <Head title="Groups" />
             <AppLayout title="Groups">
-                <PageIntro
-                    eyebrow="Access Control"
-                    title="Group Structure"
-                    description="Use groups to understand how permissions are bundled across teams. This view highlights membership density and inherited access in one table."
-                />
-
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
                     <MetricCard label="Groups" value={groups.length} icon={Tag} color="primary" />
                     <MetricCard label="Assigned Members" value={groups.reduce((sum, group) => sum + group.users_count, 0)} icon={Users} color="success" />

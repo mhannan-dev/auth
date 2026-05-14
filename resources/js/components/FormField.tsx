@@ -1,5 +1,5 @@
-import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from 'react';
-import { AlertCircle, Info } from 'lucide-react';
+import { useState, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react';
+import { AlertCircle, Eye, EyeOff, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 type SharedFieldProps = {
@@ -60,6 +60,8 @@ const baseInputStyle = {
 };
 
 export default function FormField(props: FormFieldProps) {
+    const [showPassword, setShowPassword] = useState(false);
+
     if (props.as === 'textarea') {
         const { label, error, hint, className, as: _as, ...fieldProps } = props;
 
@@ -79,14 +81,55 @@ export default function FormField(props: FormFieldProps) {
     }
 
     const { label, error, hint, className, as: _as, ...fieldProps } = props;
+    const isPasswordField = fieldProps.type === 'password';
 
     return (
         <FieldShell label={label} error={error} hint={hint}>
-            <input
-                {...fieldProps}
-                className={cn(className)}
-                style={baseInputStyle}
-            />
+            {isPasswordField ? (
+                <div style={{ display: 'flex' }}>
+                    <input
+                        {...fieldProps}
+                        type={showPassword ? 'text' : 'password'}
+                        className={cn(className)}
+                        style={{
+                            ...baseInputStyle,
+                            borderTopRightRadius: 0,
+                            borderBottomRightRadius: 0,
+                            borderRight: 'none',
+                        }}
+                    />
+                    <button
+                        type="button"
+                        onClick={() => setShowPassword((value) => !value)}
+                        tabIndex={-1}
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            padding: '0 12px',
+                            border: '1px solid var(--color-border)',
+                            borderTopRightRadius: '4px',
+                            borderBottomRightRadius: '4px',
+                            background: '#fff',
+                            color: 'var(--color-muted)',
+                            cursor: 'pointer',
+                        }}
+                    >
+                        {showPassword ? (
+                            <EyeOff className="size-[16px]" />
+                        ) : (
+                            <Eye className="size-[16px]" />
+                        )}
+                    </button>
+                </div>
+            ) : (
+                <input
+                    {...fieldProps}
+                    className={cn(className)}
+                    style={baseInputStyle}
+                />
+            )}
         </FieldShell>
     );
 }

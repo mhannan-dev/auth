@@ -2,7 +2,6 @@ import { Head, useForm } from '@inertiajs/react';
 import { Key, Loader2 } from 'lucide-react';
 import AppLayout from '@/layouts/AppLayout';
 import FormField from '@/components/FormField';
-import PageIntro from '@/components/PageIntro';
 import SectionPanel from '@/components/SectionPanel';
 
 export default function EditPassword() {
@@ -16,12 +15,6 @@ export default function EditPassword() {
         <>
             <Head title="Password" />
             <AppLayout title="Password">
-                <PageIntro
-                    eyebrow="Account"
-                    title="Credential Update"
-                    description="Use a more structured password form with consistent spacing and clearer field states."
-                />
-
                 <SectionPanel title="Change Password">
                     <form
                         onSubmit={(event) => {
