@@ -50,10 +50,13 @@ class UserController extends Controller
     public function index(Request $request): Response
     {
         $this->ensurePermission($request, 'manage_users');
-
         return Inertia::render('Users/Index', [
             'users' => User::query()
-                ->with(['groups:id,name', 'permissions:id,name,codename'])
+                ->with([
+                    'groups:id,name',
+                    'groups.permissions:id,codename',
+                    'permissions:id,name,codename',
+                ])
                 ->orderBy('id')
                 ->get()
                 ->map(fn (User $user) => $this->transformUser($user)),
@@ -99,7 +102,11 @@ class UserController extends Controller
             'manage_permissions',
         ]);
 
-        $user->load(['groups:id,name', 'permissions:id,name,codename']);
+        $user->load([
+            'groups:id,name',
+            'groups.permissions:id,codename',
+            'permissions:id,name,codename',
+        ]);
 
         return Inertia::render('Users/Access', [
             'user' => $this->transformUser($user),

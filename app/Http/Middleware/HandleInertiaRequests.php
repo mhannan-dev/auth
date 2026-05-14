@@ -37,13 +37,19 @@ class HandleInertiaRequests extends Middleware
     {
         $user = $request->user();
 
+        $user?->loadMissing([
+            'permissions:id,codename',
+            'groups:id,name',
+            'groups.permissions:id,codename',
+        ]);
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
                 'user' => $user,
                 'permissions' => $user?->allPermissions()->pluck('codename')->values() ?? [],
-                'groups' => $user?->groups()->orderBy('name')->pluck('name')->values() ?? [],
+                'groups' => $user?->groups->pluck('name')->sort()->values() ?? [],
             ],
             'flash' => [
                 'status' => $request->session()->get('status'),
