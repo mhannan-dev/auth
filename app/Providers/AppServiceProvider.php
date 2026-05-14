@@ -2,6 +2,18 @@
 
 namespace App\Providers;
 
+use App\Domain\ActivityLogs\Repositories\ActivityLogRepositoryInterface;
+use App\Domain\ActivityLogs\Repositories\EloquentActivityLogRepository;
+use App\Domain\ContentTypes\Repositories\ContentTypeRepositoryInterface;
+use App\Domain\ContentTypes\Repositories\EloquentContentTypeRepository;
+use App\Domain\Dashboard\Repositories\DashboardRepositoryInterface;
+use App\Domain\Dashboard\Repositories\EloquentDashboardRepository;
+use App\Domain\Groups\Repositories\EloquentGroupRepository;
+use App\Domain\Groups\Repositories\GroupRepositoryInterface;
+use App\Domain\Permissions\Repositories\EloquentPermissionRepository;
+use App\Domain\Permissions\Repositories\PermissionRepositoryInterface;
+use App\Domain\Profiles\Repositories\EloquentProfileRepository;
+use App\Domain\Profiles\Repositories\ProfileRepositoryInterface;
 use App\Domain\Todos\Repositories\EloquentTodoRepository;
 use App\Domain\Todos\Repositories\TodoRepositoryInterface;
 use App\Domain\Users\Repositories\EloquentUserRepository;
@@ -20,6 +32,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->bind(ActivityLogRepositoryInterface::class, EloquentActivityLogRepository::class);
+        $this->app->bind(ContentTypeRepositoryInterface::class, EloquentContentTypeRepository::class);
+        $this->app->bind(DashboardRepositoryInterface::class, EloquentDashboardRepository::class);
+        $this->app->bind(GroupRepositoryInterface::class, EloquentGroupRepository::class);
+        $this->app->bind(PermissionRepositoryInterface::class, EloquentPermissionRepository::class);
+        $this->app->bind(ProfileRepositoryInterface::class, EloquentProfileRepository::class);
         $this->app->bind(TodoRepositoryInterface::class, EloquentTodoRepository::class);
         $this->app->bind(UserRepositoryInterface::class, EloquentUserRepository::class);
     }
