@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Domain\Todos\Repositories\EloquentTodoRepository;
 use App\Domain\Todos\Repositories\TodoRepositoryInterface;
+use App\Domain\Users\Repositories\EloquentUserRepository;
+use App\Domain\Users\Repositories\UserRepositoryInterface;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -19,6 +21,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(TodoRepositoryInterface::class, EloquentTodoRepository::class);
+        $this->app->bind(UserRepositoryInterface::class, EloquentUserRepository::class);
     }
 
     /**
