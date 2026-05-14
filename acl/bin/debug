@@ -1,0 +1,25 @@
+#!/usr/bin/env php
+<?php
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+use Acl\Database\Connection;
+
+Connection::boot();
+
+$db = Connection::connection();
+
+echo "=== Database Debug ===\n\n";
+
+$tables = ['users', 'auth_group', 'auth_permission', 'content_types',
+           'auth_user_groups', 'auth_user_user_permissions', 'auth_group_permissions'];
+
+foreach ($tables as $table) {
+    $count = $db->table($table)->count();
+    echo "$table: $count rows\n";
+    if ($count > 0) {
+        foreach ($db->table($table)->get() as $row) {
+            echo "  " . json_encode($row) . "\n";
+        }
+    }
+}

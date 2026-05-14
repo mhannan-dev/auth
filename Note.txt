@@ -1,0 +1,1 @@
+php artisan permissions:sync --dry-run

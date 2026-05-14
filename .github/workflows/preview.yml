@@ -1,0 +1,14 @@
+name: preview-template
+
+on:
+  workflow_dispatch:
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preview deployment template
+        run: |
+          echo "Connect this workflow to your preview platform of choice."
+          echo "Recommended inputs: branch ref, built assets, env-scoped database, Redis, and APP_URL."

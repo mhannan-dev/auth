@@ -1,0 +1,62 @@
+#!/usr/bin/env php
+<?php
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+use Acl\Database\Connection;
+use Acl\AclManager;
+use Acl\Models\User;
+use Acl\Models\Group;
+use Acl\Models\Permission;
+
+Connection::boot();
+
+$acl = new AclManager;
+
+// Clean up previous test user if exists
+User::where('id', 999)->delete();
+
+echo "=== ACL SQLite Test ===\n\n";
+
+$user = $acl->createUser([
+    'id' => 999,
+    'password' => password_hash('test123', PASSWORD_DEFAULT),
+    'last_login' => null,
+    'is_superuser' => 0,
+    'username' => 'testuser_' . time(),
+    'first_name' => 'Test',
+    'last_name' => 'User',
+    'email' => 'test@example.com',
+    'is_staff' => 1,
+    'is_active' => 1,
+    'date_joined' => date('Y-m-d H:i:s'),
+]);
+
+echo "Created user: {$user->username} (ID: {$user->id})\n";
+
+// Assign to Editors group
+$acl->assignGroupToUser($user, 'Editors');
+echo "Assigned to group: Editors\n";
+
+// Reload user from DB to test fresh lazy-loading
+$user = User::find($user->id);
+
+echo "\n--- Permission Checks (via group) ---\n";
+echo "Has 'view_user': " . ($acl->userHasPermission($user, 'view_user') ? 'YES' : 'NO') . "\n";
+echo "Has 'add_user': " . ($acl->userHasPermission($user, 'add_user') ? 'YES' : 'NO') . "\n";
+echo "Has 'delete_user': " . ($acl->userHasPermission($user, 'delete_user') ? 'YES' : 'NO') . "\n";
+echo "Has 'delete_group': " . ($acl->userHasPermission($user, 'delete_group') ? 'YES' : 'NO') . "\n";
+
+echo "\nAll permissions for user:\n";
+foreach ($acl->getAllPermissionsForUser($user) as $perm) {
+    echo "  - $perm\n";
+}
+
+$acl->assignPermissionToUser($user, 'delete_user');
+$user = User::find($user->id);
+
+echo "\n--- After assigning 'delete_user' directly ---\n";
+echo "Has 'delete_user': " . ($acl->userHasPermission($user, 'delete_user') ? 'YES' : 'NO') . "\n";
+echo "Has 'delete_group': " . ($acl->userHasPermission($user, 'delete_group') ? 'YES' : 'NO') . "\n";
+
+echo "\n=== Test Complete ===\n";

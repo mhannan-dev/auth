@@ -1,0 +1,39 @@
+#!/usr/bin/env php
+<?php
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+use Acl\Database\Connection;
+use Acl\Models\User;
+use Acl\Models\Group;
+
+Connection::boot();
+
+$user = User::find(999);
+
+echo "User: {$user->username}\n";
+echo "isSuperuser: " . ($user->isSuperuser() ? 'yes' : 'no') . "\n";
+echo "isStaff: " . ($user->isStaff() ? 'yes' : 'no') . "\n";
+
+echo "\nGroups via query:\n";
+$groups = $user->groups()->get();
+echo "Count: " . $groups->count() . "\n";
+foreach ($groups as $g) {
+    echo "  Group: {$g->name}\n";
+    echo "  Permissions via query:\n";
+    $perms = $g->permissions()->get();
+    foreach ($perms as $p) {
+        echo "    - {$p->codename}\n";
+    }
+}
+
+echo "\nPermissions via query:\n";
+$permsDirect = $user->permissions()->get();
+echo "Count: " . $permsDirect->count() . "\n";
+foreach ($permsDirect as $p) {
+    echo "  - {$p->codename}\n";
+}
+
+echo "\nAll permissions from method:\n";
+$all = $user->allPermissions();
+print_r($all);
