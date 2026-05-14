@@ -4,6 +4,7 @@ import { todoSchema } from '@domains/todos/schemas/todo';
 import type { TodoFormData, TodoRecord } from '@domains/todos/types';
 import { toFieldErrors } from '@/lib/forms/zod';
 import SectionPanel from '@/components/SectionPanel';
+import FormField from '@/components/FormField';
 
 type TodoFormProps = {
     mode: 'create' | 'edit';
@@ -65,45 +66,34 @@ export default function TodoForm({ mode, todo }: TodoFormProps) {
                 }}
                 className="space-y-5"
             >
-                <div className="row">
-                    <div className="col-md-6">
-                        <div className="form-group">
-                            <label className="text-sm font-semibold text-slate-700">
-                                Name
-                            </label>
-                            <input
-                                type="text"
-                                value={form.data.name}
-                                onChange={(event) =>
-                                    form.setData('name', event.target.value)
-                                }
-                                className="form-control mt-2"
-                                placeholder="Quarterly review"
-                            />
-                            {(clientErrors.name || form.errors.name) && (
-                                <p className="text-sm text-rose-600">
-                                    {clientErrors.name || form.errors.name}
-                                </p>
-                            )}
-                        </div>
-                    </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                        label="Name"
+                        value={form.data.name}
+                        onChange={(event) => form.setData('name', event.target.value)}
+                        error={clientErrors.name || form.errors.name}
+                        placeholder="e.g. Quarterly review"
+                        required
+                    />
+
+                    <FormField
+                        label="Slug"
+                        value={form.data.slug}
+                        onChange={(event) => form.setData('slug', event.target.value)}
+                        error={clientErrors.slug || form.errors.slug}
+                        placeholder="auto-generated-if-blank"
+                        hint="Unique identifier used in URLs."
+                    />
                 </div>
 
-                <div className="form-group">
-                    <label className="text-sm font-semibold text-slate-700">
-                        Schedule
-                    </label>
-                    <input
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
                         type="datetime-local"
+                        label="Schedule"
                         value={form.data.date}
                         onChange={(event) => form.setData('date', event.target.value)}
-                        className="form-control mt-2"
+                        error={clientErrors.date || form.errors.date}
                     />
-                    {(clientErrors.date || form.errors.date) && (
-                        <p className="text-sm text-rose-600">
-                            {clientErrors.date || form.errors.date}
-                        </p>
-                    )}
                 </div>
 
                 {generalError && (

@@ -6,7 +6,7 @@ use App\Domain\Todos\DTO\TodoData;
 use App\Models\Todo;
 use Illuminate\Support\Collection;
 
-class TodoRepository
+class EloquentTodoRepository implements TodoRepositoryInterface
 {
     /**
      * @return Collection<int, TodoData>

@@ -40,7 +40,17 @@ export default function ContentTypesIndex() {
             header: 'Entity',
             accessor: 'model',
             sortable: true,
-            cell: (row) => <span style={{ color: '#495057' }}>{row.model}</span>,
+            cell: (row) => (
+                <span
+                    className="inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em]"
+                    style={{
+                        background: '#ecfeef',
+                        color: '#15803d',
+                    }}
+                >
+                    {row.model}
+                </span>
+            ),
         },
         {
             header: 'Permissions',
@@ -49,11 +59,26 @@ export default function ContentTypesIndex() {
             cell: (row) => (
                 <div>
                     <p className="font-medium m-0 text-sm">{row.permissions_count}</p>
-                    <p className="text-xs m-0 mt-0.5" style={{ color: '#6c757d' }}>
-                        {row.permissions.length > 0
-                            ? row.permissions.map((p) => p.codename).join(', ')
-                            : 'No permissions linked'}
-                    </p>
+                    {row.permissions.length > 0 ? (
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                            {row.permissions.map((permission) => (
+                                <span
+                                    key={permission.id}
+                                    className="inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold"
+                                    style={{
+                                        background: '#e0ecff',
+                                        color: '#1d4ed8',
+                                    }}
+                                >
+                                    {permission.codename}
+                                </span>
+                            ))}
+                        </div>
+                    ) : (
+                        <p className="text-xs m-0 mt-0.5" style={{ color: '#6c757d' }}>
+                            No permissions linked
+                        </p>
+                    )}
                 </div>
             ),
         },

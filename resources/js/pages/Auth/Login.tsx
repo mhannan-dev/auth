@@ -1,6 +1,7 @@
 import { Head, useForm, usePage } from '@inertiajs/react';
 import { useState, type FormEvent } from 'react';
-import { Check, CheckCircle, Eye, EyeOff, Loader2, LogIn } from 'lucide-react';
+import { Check, Eye, EyeOff, Loader2, LogIn } from 'lucide-react';
+import FlashMessage from '@/components/FlashMessage';
 
 type PageProps = {
     flash?: {
@@ -115,12 +116,7 @@ export default function Login() {
                                 <p className="mt-2 text-sm text-slate-500">Use your account to enter the admin workspace.</p>
                             </div>
 
-                            {flash?.status ? (
-                                <div className="mt-6 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-                                    <CheckCircle className="size-[18px]" />
-                                    {flash.status}
-                                </div>
-                            ) : null}
+                            <FlashMessage message={flash?.status} className="mt-6" />
 
                             <form onSubmit={submit} className="mt-8 space-y-5">
                                 <div>

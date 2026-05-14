@@ -32,5 +32,5 @@ Route::middleware('auth')->group(function () {
     Route::get('profile/password', [ProfileController::class, 'editPassword'])->name('profile.password.edit');
     Route::put('profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
     Route::post('logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-    Route::resource('todos', TodoController::class)->except('show');
+    Route::resource('todos', TodoController::class);
 });

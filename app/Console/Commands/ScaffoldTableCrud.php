@@ -30,7 +30,8 @@ class ScaffoldTableCrud extends Command
         File::ensureDirectoryExists("{$frontendDir}/schemas");
 
         $this->writeIfMissing("{$domainDir}/DTO/{$definition['model']}Data.php", $this->dtoStub($domain, $definition['model']));
-        $this->writeIfMissing("{$domainDir}/Repositories/{$definition['model']}Repository.php", $this->repositoryStub($domain, $definition['model']));
+        $this->writeIfMissing("{$domainDir}/Repositories/{$definition['model']}RepositoryInterface.php", $this->repositoryInterfaceStub($domain, $definition['model']));
+        $this->writeIfMissing("{$domainDir}/Repositories/Eloquent{$definition['model']}Repository.php", $this->repositoryStub($domain, $definition['model']));
         $this->writeIfMissing("{$domainDir}/Services/{$definition['model']}Service.php", $this->serviceStub($domain, $definition['model']));
         $this->writeIfMissing("{$frontendDir}/pages/".Str::studly(Str::singular($definition['page']))."IndexPage.tsx", $this->pageStub($definition['name']));
 
@@ -62,6 +63,19 @@ final readonly class {$model}Data
 PHP;
     }
 
+    private function repositoryInterfaceStub(string $domain, string $model): string
+    {
+        return <<<PHP
+<?php
+
+namespace App\Domain\\{$domain}\Repositories;
+
+interface {$model}RepositoryInterface
+{
+}
+PHP;
+    }
+
     private function repositoryStub(string $domain, string $model): string
     {
         return <<<PHP
@@ -69,7 +83,7 @@ PHP;
 
 namespace App\Domain\\{$domain}\Repositories;
 
-class {$model}Repository
+class Eloquent{$model}Repository implements {$model}RepositoryInterface
 {
 }
 PHP;
@@ -82,8 +96,14 @@ PHP;
 
 namespace App\Domain\\{$domain}\Services;
 
+use App\Domain\\{$domain}\Repositories\\{$model}RepositoryInterface;
+
 class {$model}Service
 {
+    public function __construct(
+        private readonly {$model}RepositoryInterface \$repository,
+    ) {
+    }
 }
 PHP;
     }

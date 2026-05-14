@@ -14,13 +14,13 @@ import {
     ChevronRight,
     ChevronDown,
     LogOut,
-    CheckCircle,
     Gauge,
     Outdent,
 } from 'lucide-react';
 import { navigationSections } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import type { User as UserType } from '@/types';
+import FlashMessage from '@/components/FlashMessage';
 
 type AppLayoutProps = {
     title: string;
@@ -215,18 +215,7 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                         </div>
                     ))}
                 </div>
-
-                {!sidebarCollapsed && (
-                    <div className="border-t border-white/10 px-4 py-4">
-                        <div className="rounded-2xl bg-gradient-to-br from-white/[0.08] to-white/[0.04] p-4 ring-1 ring-white/10">
-                            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-slate-500">Access Level</p>
-                            <p className="mt-2 text-sm font-semibold text-white">{roleLabel}</p>
-                            <p className="mt-1 text-xs leading-5 text-slate-400">Navigation is filtered to match your current permissions.</p>
-                        </div>
-                    </div>
-                )}
             </aside>
-
             <div
                 className={cn(
                     'min-h-screen transition-all duration-300',
@@ -257,10 +246,7 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                         </div>
 
                         <div className="flex items-center gap-3">
-                            <div className="hidden rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2 text-right sm:block">
-                                <p className="text-xs uppercase tracking-[0.24em] text-slate-400">Signed in as</p>
-                                <p className="text-sm font-semibold text-slate-700">{auth.user.username}</p>
-                            </div>
+                            
 
                             <div className="relative">
                                 <button
@@ -333,12 +319,7 @@ export default function AppLayout({ title, children }: AppLayoutProps) {
                         </ol>
                     </div>
 
-                    {flash?.status ? (
-                        <div className="mb-5 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 shadow-sm">
-                            <CheckCircle className="size-[18px]" />
-                            <span>{flash.status}</span>
-                        </div>
-                    ) : null}
+                    <FlashMessage message={flash?.status} className="mb-5" />
 
                     <div>{children}</div>
                 </main>

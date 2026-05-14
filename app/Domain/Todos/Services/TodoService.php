@@ -3,7 +3,7 @@
 namespace App\Domain\Todos\Services;
 
 use App\Domain\Todos\DTO\TodoData;
-use App\Domain\Todos\Repositories\TodoRepository;
+use App\Domain\Todos\Repositories\TodoRepositoryInterface;
 use App\Domain\Todos\Support\TodoSlugGenerator;
 use App\Models\Todo;
 use App\Support\Cache\TableCache;
@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
 class TodoService
 {
     public function __construct(
-        private readonly TodoRepository $repository,
+        private readonly TodoRepositoryInterface $repository,
         private readonly TodoSlugGenerator $slugGenerator,
     ) {
     }
@@ -27,14 +27,19 @@ class TodoService
             tags: ['todos'],
             key: 'todos:index',
             seconds: 300,
-            callback: fn () => $this->repository->paginateForIndex()->all(),
+            callback: fn () => $this->repository
+                ->paginateForIndex()
+                ->map(fn (TodoData $todo) => $todo->toArray())
+                ->all(),
         );
 
         return collect($todos)->map(function (mixed $todo): TodoData {
             if ($todo instanceof TodoData) {
                 return $todo;
             }
-            /** @var array{id: int|null, name: string, slug: string|null, date: string|null, created_at: string|null, updated_at: string|null} $todo */
+
+            $todo = $this->normalizeCachedTodo($todo);
+
             return new TodoData(
                 id: $todo['id'],
                 name: $todo['name'],
@@ -101,5 +106,68 @@ class TodoService
         TableCache::flush(['todos']);
 
         Log::channel('structured')->info('todo.deleted', $snapshot);
+    }
+
+    /**
+     * @return array{id: int|null, name: string, slug: string|null, date: string|null, created_at: string|null, updated_at: string|null}
+     */
+    private function normalizeCachedTodo(mixed $todo): array
+    {
+        if (is_array($todo)) {
+            return [
+                'id' => $todo['id'] ?? null,
+                'name' => (string) ($todo['name'] ?? ''),
+                'slug' => $todo['slug'] ?? null,
+                'date' => $todo['date'] ?? null,
+                'created_at' => $todo['created_at'] ?? ($todo['createdAt'] ?? null),
+                'updated_at' => $todo['updated_at'] ?? ($todo['updatedAt'] ?? null),
+            ];
+        }
+
+        if (is_object($todo)) {
+            /** @var array<string, mixed> $properties */
+            $properties = get_object_vars($todo);
+
+            return [
+                'id' => $this->readLegacyProperty($properties, ['id']),
+                'name' => (string) ($this->readLegacyProperty($properties, ['name']) ?? ''),
+                'slug' => $this->readLegacyProperty($properties, ['slug']),
+                'date' => $this->readLegacyProperty($properties, ['date']),
+                'created_at' => $this->readLegacyProperty($properties, ['created_at', 'createdAt']),
+                'updated_at' => $this->readLegacyProperty($properties, ['updated_at', 'updatedAt']),
+            ];
+        }
+
+        return [
+            'id' => null,
+            'name' => '',
+            'slug' => null,
+            'date' => null,
+            'created_at' => null,
+            'updated_at' => null,
+        ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $properties
+     * @param  array<int, string>  $keys
+     */
+    private function readLegacyProperty(array $properties, array $keys): mixed
+    {
+        foreach ($keys as $key) {
+            if (array_key_exists($key, $properties)) {
+                return $properties[$key];
+            }
+        }
+
+        foreach ($properties as $property => $value) {
+            foreach ($keys as $key) {
+                if ($property === $key || str_ends_with($property, $key)) {
+                    return $value;
+                }
+            }
+        }
+
+        return null;
     }
 }

@@ -1,5 +1,5 @@
-import { Head, Link, usePage } from '@inertiajs/react';
-import { CheckSquare, CalendarCheck, Link2, Edit3, Plus } from 'lucide-react';
+import { Head, Link, usePage, useForm } from '@inertiajs/react';
+import { CheckSquare, CalendarCheck, Link2, Edit3, Plus, Trash2, Eye } from 'lucide-react';
 import AppLayout from '@/layouts/AppLayout';
 import DataTable from '@/components/DataTable';
 import MetricCard from '@/components/MetricCard';
@@ -13,6 +13,7 @@ type TodoPageProps = {
 
 export default function TodoIndexPage() {
     const { todos } = usePage<TodoPageProps>().props;
+    const destroyForm = useForm({});
 
     const columns: Column<TodoRecord>[] = [
         {
@@ -49,10 +50,25 @@ export default function TodoIndexPage() {
             accessor: 'id',
             cell: (row) => (
                 <div className="flex gap-2">
+                    <Link href={`/todos/${row.id}`}
+                        className="inline-flex items-center gap-1 rounded border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 no-underline">
+                        <Eye className="size-3" /> View
+                    </Link>
                     <Link href={`/todos/${row.id}/edit`}
                         className="inline-flex items-center gap-1 rounded border border-[var(--color-primary)] px-3 py-1.5 text-xs font-medium text-[var(--color-primary)] hover:bg-blue-50 no-underline">
                         <Edit3 className="size-3" /> Edit
                     </Link>
+                    <button
+                        type="button"
+                        className="inline-flex items-center gap-1 rounded border border-[var(--color-danger)] px-3 py-1.5 text-xs font-medium text-[var(--color-danger)] hover:bg-red-50"
+                        onClick={() => {
+                            if (confirm('Are you sure you want to delete this todo?')) {
+                                destroyForm.delete(`/todos/${row.id}`);
+                            }
+                        }}
+                    >
+                        <Trash2 className="size-3" /> Delete
+                    </button>
                 </div>
             ),
         },

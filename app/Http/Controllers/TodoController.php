@@ -64,9 +64,13 @@ class TodoController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Todo $todo)
+    public function show(Request $request, Todo $todo)
     {
-        //
+        $this->ensurePermission($request, 'view_todo');
+
+        return Inertia::render('Todo/Show', [
+            'todo' => TodoResource::make($todo),
+        ]);
     }
 
     /**
